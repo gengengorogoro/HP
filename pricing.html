@@ -9,79 +9,247 @@
     #light-management dl,#light-management dd{margin:0}#light-management dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;padding:6px 0}
     #light-management dl div:last-child{border-top:1px solid #9bb3aa;font-weight:700}#light-management a{text-decoration:underline}
   </style><style>
- .visit-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:400px;margin:20px auto 0}
- .visit-actions a,.visit-dock a{display:flex;align-items:center;justify-content:center;min-height:48px;background:#152b40;color:white;text-decoration:none;font:500 15px/1.5 var(--sans,sans-serif);letter-spacing:.02em;text-align:center;border-radius:28px;padding:9px 8px}
- .visit-actions a:last-child,.visit-dock a:last-child{background:#156345;color:#fff}
- .visit-actions a:hover,.visit-dock a:hover{filter:brightness(1.15)}
+ body.gallery-home{--visit-ink:#193045;--visit-sage:#435f53;--visit-rule:#b5b7a8;--visit-paper:#f8f5ec}
+ body.gallery-home a.contact{border-radius:1px;background:var(--visit-ink);box-shadow:none;letter-spacing:.05em;font-family:var(--font);font-weight:500}
+ body.gallery-home a.contact:hover,body.gallery-home a.contact:focus-visible{background:#324857;transform:none}
+ body.gallery-home .header a.header-contact{background:transparent;color:var(--visit-ink);border:1px solid #78837f;padding:10px 18px;min-height:45px;gap:14px}
+ body.gallery-home .header a.header-contact:hover,body.gallery-home .header a.header-contact:focus-visible{background:#e9e6da}
  .visit-dock,.visit-intro{display:none}
- .visit-shortcuts{display:flex;justify-content:center;gap:28px;order:2;margin:-20px auto 30px;font:500 15px/1.6 var(--sans,sans-serif)}
- .visit-shortcuts a{padding-block:8px;text-decoration:underline;text-underline-offset:6px}
- .visit-shortcuts a:last-child{color:#156345}
- .mobile-nav a.visit-chat{color:#145e45;justify-content:center;font-weight:600}
- .visit-campus{display:block;margin-top:16px;color:#155d47;text-decoration:underline;text-underline-offset:4px;font-size:16px}
- #plan-guide{box-sizing:border-box;max-width:620px;margin:32px auto 8px;padding:clamp(16px,4vw,36px);text-align:left;background:#fffcf6;border:1px solid #d8d0c5;border-radius:4px;scroll-margin-top:22px;color:#142d41}
- #plan-guide h2{font-size:clamp(21px,4.5vw,28px);line-height:1.5;letter-spacing:.02em;text-align:center;margin:0 0 22px}
- #plan-guide fieldset{margin:0 0 19px;padding:0;border:0;min-width:0}
- #plan-guide fieldset div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- #plan-guide legend,#plan-guide label{font:500 15px/1.55 var(--sans,sans-serif);letter-spacing:.015em}
- #plan-guide legend{padding:0;margin-bottom:9px}
- #plan-guide label{position:relative;cursor:pointer;display:block}
- #plan-guide input{position:absolute;opacity:0;width:1px;height:1px}
- #plan-guide label span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:5px 2px;border:1px solid #a7b2ac;border-radius:5px}
- #plan-guide input:checked+span{background:#17364a;color:white;border-color:#17364a}
- #plan-guide input:checked+span:before{content:'✓';margin-right:5px}
- #plan-guide input:focus-visible+span{outline:3px solid #947137;outline-offset:2px}
- #plan-guide .plan-answer{background:#eaf2ed;padding:17px 14px;border-left:3px solid #38755f}
- #plan-guide h3{font-size:clamp(16px,4vw,21px);line-height:1.6;margin:0;letter-spacing:.02em;overflow-wrap:anywhere}
- #plan-guide p{font:400 15px/1.75 var(--sans,sans-serif);margin:6px 0 0;color:#223b45;letter-spacing:.01em}
- #plan-guide .visit-price{font-size:clamp(19px,4vw,25px);color:#143e34;font-weight:650;margin-top:2px}
- #plan-guide .visit-first{border-top:1px solid #b8cdc4;padding-top:8px;margin-top:10px;font-size:14px}
- #plan-guide .visit-note{margin:12px 0 0;font-size:13px;line-height:1.8}
- #plan-guide a:not(.visit-actions a){text-decoration:underline;text-underline-offset:4px}
- #plan-guide .visit-actions{max-width:none;margin-top:15px}
+ .visit-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px auto 0;max-width:620px;gap:12px}
+ .visit-pair a,.visit-dock a{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:60px;padding:12px 18px;color:#faf8f1;background:var(--visit-ink);font:500 16px/1.5 var(--font,serif);letter-spacing:.04em;text-decoration:none;transition:background-color .2s,color .2s;box-sizing:border-box}
+ .visit-pair svg,.visit-dock svg{flex:none;display:block;width:20px;height:20px}
+ .visit-pair svg:last-child,.visit-dock svg:last-child{margin-left:auto;width:22px}
+ .visit-pair a.visit-line,.visit-dock a.visit-line{color:var(--visit-sage);background:var(--visit-paper);box-shadow:inset 0 0 0 1px #87988c}
+ .visit-pair a:hover,.visit-dock a:hover{background:#314756}
+ .visit-pair a.visit-line:hover,.visit-dock a.visit-line:hover{background:#e2e9df}
+ .visit-shortcuts{order:2;margin:-12px auto 32px;width:min(100%,538px)}
+ .visit-shortcuts .visit-pair{margin:0}
+ .visit-shortcuts a{font-size:15px}
+ body.gallery-home .closing .visit-pair{margin-top:28px}
+ body.gallery-home .closing .visit-pair a{min-height:72px}
+ .mobile-nav a.visit-chat,.visit-campus,.visit-junior{color:var(--visit-sage);text-decoration:underline;text-underline-offset:5px}
+ .visit-campus{display:block;margin-top:16px;font:500 16px/1.9 var(--font,serif)}
+ body.gallery-home .course-right .contact{border-radius:1px}
+ body.gallery-home .mobile-nav a.visit-chat{justify-content:center;font-family:var(--font)}
  @media(max-width:760px){
- html{scroll-padding-bottom:85px}
- .visit-dock:not([hidden]){position:fixed;inset:auto 0 0;z-index:24;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#faf6efeF;padding:9px 5% calc(9px + env(safe-area-inset-bottom));border-top:1px solid #d8d0c5;backdrop-filter:blur(7px)}
- .visit-dock a{min-height:44px;font-size:14px}
- .gallery-pricing .pricing-hero .pricing-hero-copy,.gallery-pricing .pricing-hero .editorial-pricing-intro{display:none}
- body.gallery-pricing .pricing-hero{padding-block:14px 20px}
- body.gallery-pricing .pricing-hero-heading{margin-block:20px 0}
- #plan-guide{margin-top:16px}
+ html{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ body.gallery-home .header a.header-contact{padding:9px 12px;font-size:13px;min-height:42px}
+ .visit-pair{gap:8px}
+ .visit-pair a,.visit-dock a{font-size:clamp(13px,3.65vw,16px);padding:10px clamp(8px,3vw,18px);gap:7px;letter-spacing:.01em;min-height:52px}
+ .visit-pair svg,.visit-dock svg{width:17px;height:17px}
+ .visit-pair svg:last-child,.visit-dock svg:last-child{width:17px}
+ .visit-dock:not([hidden]){position:fixed;inset:auto 0 0;z-index:24;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0 0 env(safe-area-inset-bottom);background:var(--visit-paper);border-top:1px solid var(--visit-rule);box-shadow:0 -4px 16px #322d2009}
+ .visit-dock a{min-height:59px;padding:10px 4vw}
+ .visit-dock a.visit-line{box-shadow:none}
+ .visit-dock a:focus-visible,.visit-pair a:focus-visible{outline:2px solid #a28247;outline-offset:-4px}
+ body.gallery-home .closing .visit-pair{grid-template-columns:1fr;max-width:370px}
+ body.gallery-home .closing .visit-pair a,#plan-guide .visit-pair a{min-height:56px;font-size:16px;padding-inline:18px;gap:12px}
+ .gallery-pricing .pricing-hero .editorial-pricing-intro{display:none}
+ body.gallery-pricing .pricing-hero .pricing-hero-copy{margin:8px auto 0}
+ body.gallery-pricing .pricing-hero .pricing-hero-lead{font-size:15px;line-height:1.7}
+ body.gallery-pricing .pricing-hero .pricing-tax{display:none}
  
  }
- </style><link rel="stylesheet" href="assets/css/site-editorial.css"><style>main p.ms-reading{max-width:46em;margin:1.6em auto 0;padding:1.2em 0;border-top:1px solid #d8d0c5;font-size:clamp(15px,1.45vw,17px);line-height:2;color:#344950;overflow-wrap:anywhere}main p.ms-reading a{text-underline-offset:.24em;text-decoration:underline;color:#145650}main .school-detail-copy p.ms-reading{font-size:15px;margin:1.2em 0 0;padding-bottom:0}</style></head><body class="gallery-home gallery-pricing" data-menu-breakpoint="901"><a class="skip-link" href="#main">本文へ移動</a><header class="header"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>メディスタディ</span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html" aria-current="page">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" hidden>MENU<span class="menu-lines" aria-hidden="true"></span></button><a class="contact header-contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></header><nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション" hidden><a href="features.html"><small>01</small>特徴<span aria-hidden="true">↗</span></a><a href="teachers.html"><small>02</small>講師陣<span aria-hidden="true">↗</span></a><a href="pricing.html" aria-current="page"><small>03</small>料金・コース<span aria-hidden="true">↗</span></a><a href="schools.html"><small>04</small>校舎紹介<span aria-hidden="true">↗</span></a><a href="junior.html"><small>05</small>Medistudy Junior<span aria-hidden="true">↗</span></a><a href="tutor.html"><small>06</small>家庭教師<span aria-hidden="true">↗</span></a><a href="blog.html"><small>07</small>学習コラム<span aria-hidden="true">↗</span></a><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・学習相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-chat" href="https://lin.ee/v0ducY4">公式LINEで相談する</a></nav><main id="main" tabindex="-1"><section class="pricing-hero" aria-labelledby="pricing-title"><nav class="pricing-breadcrumb" aria-label="パンくず"><a href="/">TOP</a><span aria-hidden="true">/</span><span aria-current="page">料金・コース</span></nav><div class="pricing-hero-heading reveal"><p class="section-label"><span>01</span>学び方を選ぶ</p><h1 id="pricing-title">料金・コース</h1></div><div class="pricing-hero-copy reveal"><p class="pricing-hero-lead">勉強する場所と、進め方。<br>必要なサポートを選べます。</p><p class="pricing-tax">表示価格はすべて税込です。</p></div><section id="plan-guide" aria-labelledby="plan-question" hidden>
- <h2 id="plan-question">通い方から月額を確認</h2>
- <fieldset><legend>どのくらい通いたいですか？</legend><div><label><input type="radio" name="days" value="0" checked><span>週3日まで</span></label><label><input type="radio" name="days" value="1" ><span>週4日以上</span></label></div></fieldset>
- <fieldset><legend>週1回の面談・学習計画は？</legend><div><label><input type="radio" name="meeting" value="0" checked><span>なし</span></label><label><input type="radio" name="meeting" value="1" ><span>あり</span></label></div></fieldset>
- <div class="plan-answer" role="status" aria-atomic="true"><h3></h3><p class="visit-price"></p><p class="visit-desc"></p><p class="visit-first"></p></div>
- <p class="visit-note">入会金は初回のみ。個別指導料は別途かかります。</p>
- <div class="visit-actions"><a href="#plans">プランの詳細</a><a href="https://lin.ee/v0ducY4">LINEで相談</a></div>
- <p class="visit-note"><a href="#instruction">個別指導の料金</a>　／　<a href="#other-learning">面談のみ・Junior・家庭教師</a></p>
- </section><noscript><p><a href="#plans">通塾プランの料金を見る</a>　<a href="#light-management">LIGHTの面談付き料金</a></p></noscript>
- <script>
- (()=>{
- const box=document.getElementById('plan-guide'),options=[["LIGHT","light",25000,"週3日までの自習と平日夜の質問対応。"],["LIGHT＋学習マネジメント","light",40000,"基本料から月¥5,000引き。週3日までの通塾と週1回の面談。"],["STANDARD","standard",35000,"毎日自習でき、平日夜は講師に質問できます。"],["MANAGEMENT","management",45000,"毎日の自習と平日夜の質問対応に、週1回の面談と学習計画の見直しが付きます。"]],admission=20000;
- const get=s=>box.querySelector(s), yen=n=>n.toLocaleString('ja-JP')+'円';
- const detail=get('.visit-actions a'),ask=get('.visit-actions a:last-child');
- function update(){
-  const key=Number(get('[name=days]:checked').value)*2+Number(get('[name=meeting]:checked').value);
-  const [name,id,total,desc]=options[key];
-  get('h3').textContent=name;
-  get('.visit-price').textContent='月額 '+yen(total)+'（税込）';
-  get('.visit-desc').textContent=desc;
-  get('.visit-first').textContent='入会金 '+yen(admission)+' を含む初月の目安 '+yen(total+admission);
-  detail.href=key===1?'#light-management':'#plans';
-  detail.dataset.plan=id;
-  detail.textContent=key===1?'割引の内訳':'プランの詳細';
-  ask.href='https://line.me/R/oaMessage/%40476zgsok/?'+encodeURIComponent(name+'について相談したいです。');
+ @media(max-width:360px){.visit-intro .visit-pair svg:last-child,.visit-dock svg:last-child{display:none}.visit-pair a,.visit-dock a{gap:6px;font-size:13px}}
+ 
+ body.gallery-pricing #plan-guide{position:relative;box-sizing:border-box;grid-column:1/-1;max-width:680px;margin:30px auto 0;background:#fcf9f3;color:#172e40;border-top:2px solid #697b6f;padding:clamp(20px,4vw,44px);text-align:left;scroll-margin-top:10px;box-shadow:0 6px 24px #3a302408}
+ #plan-guide [hidden],#plan-guide[hidden]{display:none!important}
+ #plan-guide button{border:none;background:none;color:inherit;padding:0;cursor:pointer;letter-spacing:.02em;text-align:left;font:inherit}
+ #plan-guide .guide-top{display:flex;justify-content:space-between;align-items:center;color:#476254;font:500 14px/1.6 var(--font,serif);letter-spacing:.1em}
+ #plan-guide .guide-tally{font:500 13px/1.6 var(--sans,sans-serif);letter-spacing:.15em;font-variant-numeric:tabular-nums}
+ #plan-guide .guide-track{background:#e3dfd5;margin:14px 0 24px;height:2px}
+ #plan-guide .guide-track:before{content:"";display:block;background:#557568;height:100%;width:var(--progress);transition:width .22s}
+ #plan-guide h2,#plan-guide h3{margin:0;text-align:left;font:500 clamp(21px,4.8vw,29px)/1.65 var(--font,serif);letter-spacing:.025em;text-wrap:pretty;overflow-wrap:anywhere}
+ #plan-guide h2:focus{outline:none}
+ #plan-guide h3{font-size:19px}
+ #plan-guide p{font:400 15px/1.85 var(--sans,sans-serif);color:#354954;text-align:left;letter-spacing:.015em;margin:10px 0 0}
+ #plan-guide .guide-hint,#plan-guide .fine-print{font-size:13px;line-height:1.8;color:#596766;margin:6px 0 16px}
+ #plan-guide .guide-result .guide-hint{margin:0 0 8px}
+ #plan-guide .guide-options button,#plan-guide .guide-replies button{position:relative;display:block;width:100%;padding:15px 24px 15px 2px;min-height:56px;border-top:1px solid #dbd7cb;font:500 clamp(15px,3.9vw,17px)/1.7 var(--font,serif);transition:background-color .2s}
+ #plan-guide .guide-options,#plan-guide .guide-replies{border-bottom:1px solid #dbd7cb}
+ #plan-guide .guide-options button:after,#plan-guide .guide-replies button:after{content:'';position:absolute;right:6px;top:calc(50% - 4px);height:7px;width:7px;transform:rotate(45deg);border-top:1px solid #597263;border-right:1px solid #597263}
+ #plan-guide button.chosen{background:#e8ede6;color:#284d3e}
+ @media(hover:hover){#plan-guide .guide-options button:hover,#plan-guide .guide-replies button:hover{background:#eeeee5}}
+ #plan-guide .guide-controls{display:flex;justify-content:space-between;gap:8px}
+ #plan-guide .guide-controls button{min-height:44px;font:400 14px/1.5 var(--sans,sans-serif);color:#465a59;margin-top:8px}
+ #plan-guide .guide-controls .guide-reset{margin-left:auto}
+ #plan-guide .guide-fee{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px;margin:20px 0 0;border-top:1px solid #ccc9b9;padding-top:15px;font:400 14px/1.55 var(--sans,sans-serif)}
+ #plan-guide .guide-fee strong{font:500 clamp(25px,5vw,33px)/1.4 var(--font,serif);color:#143b34;letter-spacing:.015em}
+ #plan-guide .main-first,#plan-guide .other-first{font-size:14px;margin:5px 0 12px}
+ #plan-guide .main-link,#plan-guide .other-link,#plan-guide summary,.guide-skip a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.3em;color:#284c40;text-decoration:underline;cursor:pointer;font:500 15px/1.65 var(--font,serif)}
+ #plan-guide .guide-practice{border-left:2px solid #758b7c;padding:4px 0 4px 16px;margin:16px 0 22px}
+ #plan-guide .guide-practice h3{font-size:16px;color:#345849}
+ #plan-guide .guide-practice p{margin-top:6px}
+ #plan-guide details{margin:14px 0;border-block:1px solid #d7d3c7}
+ #plan-guide details[open]{padding-bottom:16px}
+ #plan-guide summary{width:100%;display:flex;justify-content:space-between;min-height:54px;text-decoration:none}
+ #plan-guide summary::-webkit-details-marker{display:none}
+ #plan-guide summary:after{content:"＋";font-size:18px}
+ #plan-guide details[open] summary:after{content:"−"}
+ #plan-guide .guide-replies button{font-size:14px}
+ .guide-skip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 20px;margin:12px auto 0}
+ .guide-skip a{font-size:14px}
+ #plan-guide :is(button,summary,a):focus-visible,.visit-pair a:focus-visible,.visit-dock a:focus-visible{outline:2px solid #507567;outline-offset:2px}
+ @media(max-width:760px){
+ body.gallery-pricing .pricing-hero{padding:16px 5% 24px}
+ body.gallery-pricing .pricing-hero .pricing-hero-heading{margin:18px 0 0}
+ body.gallery-pricing .pricing-hero-heading .section-label{font-size:14px;margin-bottom:4px}
+ body.gallery-pricing .pricing-hero-heading h1{font-size:29px}
+ body.gallery-pricing #plan-guide{margin-top:20px;padding:20px clamp(14px,4.3vw,25px)}
+ #plan-guide .guide-track{margin:12px 0 18px}
+ #plan-guide .guide-options button{padding-block:12px;min-height:52px}
+ #plan-guide .guide-result .visit-pair{grid-template-columns:1fr}
+ .guide-skip{gap:0 12px}
  }
- detail.addEventListener('click',()=>{
-  document.getElementById('tab-'+detail.dataset.plan)?.click();
-  if(detail.hash==='#light-management')document.querySelector('#light-management details').open=true;
- });
- box.addEventListener('change',()=>{update();document.getElementById('tab-'+detail.dataset.plan)?.click()});window.addEventListener('pageshow',update);update();box.hidden=false;
- })()
- </script><div class="editorial-pricing-intro"><figure><picture class=""><source type="image/webp" srcset="assets/photos/medistudy-management-meeting-640.webp 640w, assets/photos/medistudy-management-meeting-1280.webp 1280w" sizes="(max-width:760px) 86vw, 400px"><img src="assets/photos/medistudy-management-meeting-1280.webp" width="1280" height="960" alt="講師と生徒が向かい合い、学習について話し合うMedistudyの面談風景。" loading="lazy" decoding="async"></picture><figcaption>学習マネジメントの面談風景</figcaption></figure><div><p class="eyebrow">LEARNING SUPPORT</p><h2>毎日の勉強を、<br>一緒に整える。</h2><p>自習と質問対応に、週1回の面談や個別指導を組み合わせられます。</p><p class="editorial-plan-note"><a href="#light-management" style="text-decoration:underline">LIGHT＋学習マネジメントは月¥40,000</a></p><a class="text-link" href="#plans"><span>通塾プランを比較する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></div></section><nav class="pricing-index" aria-label="料金ページ内の案内"><a href="#plans"><small>02</small>通塾プラン<span aria-hidden="true">↘</span></a><a href="#instruction"><small>03</small>個別指導・併用割引<span aria-hidden="true">↘</span></a><a href="#other-learning"><small>04</small>学習マネジメントのみ・その他<span aria-hidden="true">↘</span></a><a href="#enrollment"><small>05</small>入会金・教材費<span aria-hidden="true">↘</span></a></nav><section class="section pricing-plans" id="plans" aria-labelledby="plans-title"><div class="section-top reveal"><p class="section-label"><span>02</span>通塾プラン</p><h2 id="plans-title">自習と質問に、<br>学習計画のサポートを。</h2><p>自習・質問対応・通塾管理システムは3プラン共通です。</p></div><div class="course-tabs" data-default-course="management" aria-label="通塾コースの選択" hidden><button type="button" id="tab-light" aria-controls="course-light"><span>LIGHT</span><small>週3日まで通塾</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥25,000</span><span class="tab-price-period"> / 月（税込）</span></small></button><button type="button" id="tab-management" aria-controls="course-management"><span>MANAGEMENT</span><small>週1回の面談付き</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥45,000</span><span class="tab-price-period"> / 月（税込）</span></small></button><button type="button" id="tab-standard" aria-controls="course-standard"><span>STANDARD</span><small>毎日通える空間＋質問対応</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥35,000</span><span class="tab-price-period"> / 月（税込）</span></small></button></div><div class="course-panels"><article class="course-detail" id="course-light" aria-labelledby="course-light-title"><div><p class="eyebrow">LIGHT</p><h3 id="course-light-title">週3日までの通塾で、学習を習慣に。</h3><p>自習と質問対応を週3日まで利用できます。学習マネジメントは追加で選べます。</p><p class="pricing-meeting"><a style="text-decoration:underline" href="#light-management">学習マネジメントの追加料金を見る</a></p></div><div class="course-right"><p class="price"><span>¥</span><strong>25,000</strong><span>/ 月（税込）</span></p><ul><li>通塾日数｜週3日まで</li><li>開校時間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?LIGHT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LIGHTをLINEで相談する</a></div></article><article class="course-detail" id="course-management" aria-labelledby="course-management-title"><div><p class="eyebrow">MANAGEMENT</p><h3 id="course-management-title">勉強の進め方も<wbr>相談したい方へ。</h3><p>毎日通えるSTANDARDに、週1回の面談と学習計画の見直しが加わります。</p></div><div class="course-right"><p class="price"><span>¥</span><strong>45,000</strong><span>/ 月（税込）</span></p><ul><li>毎日通える空間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li><li>週1回の面談</li><li>学習計画の作成・振り返り・修正</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?MANAGEMENT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">MANAGEMENTをLINEで相談する</a></div></article><article class="course-detail" id="course-standard" aria-labelledby="course-standard-title"><div><p class="eyebrow">STANDARD</p><h3 id="course-standard-title">勉強する場所が<wbr>ほしい方へ。</h3><p>毎日通える空間と、平日夜の質問対応で、日々の勉強を支えます。</p></div><div class="course-right"><p class="price"><span>¥</span><strong>35,000</strong><span>/ 月（税込）</span></p><ul><li>毎日通える空間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?STANDARD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">STANDARDをLINEで相談する</a></div></article></div><p class="price-note">宝町校・西広島校 共通｜開校時間 7:00〜22:00 ／ 質問対応 平日18:00〜22:00</p><aside class="light-combo" id="light-management" aria-labelledby="light-combo-title">
+ @media(prefers-reduced-motion:reduce){#plan-guide *:before{transition:none}}
+
+ </style><link rel="stylesheet" href="assets/css/site-editorial.css"><style>main p.ms-reading{max-width:46em;margin:1.6em auto 0;padding:1.2em 0;border-top:1px solid #d8d0c5;font-size:clamp(15px,1.45vw,17px);line-height:2;color:#344950;overflow-wrap:anywhere}main p.ms-reading a{text-underline-offset:.24em;text-decoration:underline;color:#145650}main .school-detail-copy p.ms-reading{font-size:15px;margin:1.2em 0 0;padding-bottom:0}</style></head><body class="gallery-home gallery-pricing" data-menu-breakpoint="901"><a class="skip-link" href="#main">本文へ移動</a><header class="header"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>メディスタディ</span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html" aria-current="page">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" hidden>MENU<span class="menu-lines" aria-hidden="true"></span></button><a class="contact header-contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></header><nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション" hidden><a href="features.html"><small>01</small>特徴<span aria-hidden="true">↗</span></a><a href="teachers.html"><small>02</small>講師陣<span aria-hidden="true">↗</span></a><a href="pricing.html" aria-current="page"><small>03</small>料金・コース<span aria-hidden="true">↗</span></a><a href="schools.html"><small>04</small>校舎紹介<span aria-hidden="true">↗</span></a><a href="junior.html"><small>05</small>Medistudy Junior<span aria-hidden="true">↗</span></a><a href="tutor.html"><small>06</small>家庭教師<span aria-hidden="true">↗</span></a><a href="blog.html"><small>07</small>学習コラム<span aria-hidden="true">↗</span></a><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・学習相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-chat" href="https://lin.ee/v0ducY4">公式LINEで相談する</a></nav><main id="main" tabindex="-1"><section class="pricing-hero" aria-labelledby="pricing-title"><nav class="pricing-breadcrumb" aria-label="パンくず"><a href="/">TOP</a><span aria-hidden="true">/</span><span aria-current="page">料金・コース</span></nav><div class="pricing-hero-heading reveal"><p class="section-label"><span>01</span>学び方を選ぶ</p><h1 id="pricing-title">料金・コース</h1></div><div class="pricing-hero-copy reveal"><p class="pricing-hero-lead">中高生のための、4つの質問。<br>今の悩みからプランと料金を探せます。</p><p class="pricing-tax">表示価格はすべて税込です。</p></div><section id="plan-guide" aria-label="中高生向けのプランと料金のご提案" hidden>
+ <div class="guide-top"><span class="guide-position"></span><span class="guide-tally"></span></div>
+ <div class="guide-track" aria-hidden="true"></div>
+ <div class="guide-quiz">
+ <h2 class="guide-heading" tabindex="-1"></h2>
+ <p class="guide-hint">一番近いものをひとつお選びください。</p>
+ <div class="guide-options"></div></div>
+ <div class="guide-result" hidden>
+ <p class="guide-hint">今の状況に合いそうなプラン</p>
+ <h2 class="main-title" tabindex="-1"></h2>
+ <p class="why"></p>
+ <div class="guide-fee"><span>月額</span><strong class="main-amount"></strong><span>（税込）</span></div><p class="main-first"></p>
+ <p class="main-copy"></p><a href="#plans" class="main-link">詳細を見る</a>
+ <div class="guide-practice"><h3>今週から試せること</h3><p class="guide-tip"></p></div>
+ <details class="guide-other"><summary>もう一つの候補と比べる</summary>
+ <h3 class="other-title"></h3><p class="compare"></p><div class="guide-fee"><span>月額</span><strong class="other-amount"></strong><span>（税込）</span></div><p class="other-first"></p>
+ <p class="other-copy"></p><a class="other-link" href="#plans">詳細を見る</a></details>
+ <p class="fine-print">初月の目安は月額と入会金¥20,000の合計です。追加の授業や交通費などは含みません。</p>
+ <div class="visit-pair"><a class="visit-book" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><path d="M8 3v4m8-4v4M3.5 10h17M8.8 15.5l2.1 2 4.5-4.5"/></svg><span>無料体験・相談</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a><a class="visit-line" href="https://lin.ee/v0ducY4"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 11c0 4.5-4.1 8-9.5 8a11 11 0 0 1-3.6-.6l-5 2.2 1.5-4.7A7.5 7.5 0 0 1 2.5 11c0-4.4 4.2-8 9.5-8s9.5 3.6 9.5 8Z"/><path d="M8.4 11h.1m3.5 0h.1m3.5 0h.1" stroke-width="2.2"/></svg><span>LINEで相談</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a></div>
+ <details class="guide-edit"><summary>回答を確認・変更する</summary><div class="guide-replies"></div></details>
+ </div>
+ <div class="guide-controls"><button class="guide-back" type="button">← ひとつ戻る</button><button class="guide-reset" type="button">最初から</button></div>
+ </section>
+ <nav class="guide-skip" aria-label="料金を直接確認"><a href="#plans">通塾料金一覧</a><a href="#instruction">個別指導</a><a href="#junior">中学受験</a><a href="#tutor">家庭教師</a></nav>
+ <script>(function startGuide(questions,menu,entry,matchPlan){
+ const el=document.querySelector('#plan-guide');
+ const find=s=>el.querySelector(s);
+ const answers=[];
+ const yen=n=>n.toLocaleString('ja-JP')+'円';
+ const n2=n=>String(n).padStart(2,'0');
+ let step=0;
+ const quiz=find('.guide-quiz'),result=find('.guide-result'),heading=find('.guide-heading');
+ function focusCurrent(){
+  const title=step===questions.length?find('.main-title'):heading;
+  title.focus({preventScroll:true});
+  const rect=el.getBoundingClientRect();
+  if(rect.top<0||rect.top>85) el.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ function show(to,focus=true){
+  step=to;
+  const done=step===questions.length;
+  quiz.hidden=done;result.hidden=!done;
+  find('.guide-position').textContent=done?'回答結果':questions[step][0];
+  find('.guide-tally').textContent=done?'RESULT':n2(step+1)+'  /  '+n2(questions.length);
+  find('.guide-track').style.setProperty('--progress',(done?100:100*(step+1)/questions.length)+'%');
+  find('.guide-back').hidden=step===0;
+  find('.guide-reset').hidden=step===0&&!answers.length;
+  if(!done){
+   const [,title,items]=questions[step];
+   heading.textContent=title;
+   heading.setAttribute('aria-label',(step+1)+'問目。'+title);
+   const list=find('.guide-options');
+   list.replaceChildren();
+   for(const [key,label] of items){
+    const btn=document.createElement('button');
+    btn.type='button';btn.textContent=label;
+    if(answers[step]===key){btn.className='chosen';btn.setAttribute('aria-label',label+'（前回の選択）')}
+    btn.addEventListener('click',()=>{
+     answers[step]=key;show(step+1);
+    });
+    list.append(btn);
+   }
+  }else{
+   const {main,other,why,compare,tip}=matchPlan(answers);
+   for(const [id,which] of [[main,'main'],[other,'other']]){
+    const [name,price,description,url,tab]=menu[id];
+    const set=(key,text)=>find('.'+which+'-'+key).textContent=text;
+    set('title',name);set('amount',yen(price));set('copy',description);
+    set('first','入会金込みの初月目安　'+yen(price+entry));
+    const detail=find('.'+which+'-link');
+    detail.href=url;
+    detail.textContent=id==='combo'?'割引の内訳を見る':name+'の詳細を見る';
+    detail.onclick=()=>{
+     if(tab)document.getElementById('tab-'+tab)?.click();
+     if(id==='combo')document.querySelector('#light-management details').open=true;
+    };
+   }
+   find('.why').textContent=why;
+   find('.guide-tip').textContent=tip;
+   find('.compare').textContent=compare;
+   find('.guide-other').open=false;
+   find('.guide-edit').open=false;
+   find('.visit-line').href='https://line.me/R/oaMessage/%40476zgsok/?'+encodeURIComponent(menu[main][0]+'と'+menu[other][0]+'の違いについて相談したいです。');
+   const edit=find('.guide-replies');edit.replaceChildren();
+   answers.forEach((key,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=questions[i][0]+'　'+questions[i][2].find(row=>row[0]===key)[1];
+    button.addEventListener('click',()=>show(i));edit.append(button);
+   });
+  }
+  if(focus)focusCurrent();
+ }
+ find('.guide-back').onclick=()=>show(Math.max(0,step-1));
+ find('.guide-reset').onclick=()=>{answers.length=0;show(0)};
+ show(0,false);
+ el.hidden=false;
+})([["今の悩み","今、いちばん困っていることは？",[["start","家ではなかなか勉強を始められない"],["pace","計画を立てても、続かない"],["club","部活や習い事で勉強が後回しになる"],["score","勉強しているのに点数が伸びない"],["hard","苦手な科目で手が止まる"],["unsure","何から変えたらいいか分からない"]]],["理想の姿","どんな姿を目指したいですか？",[["habit","声をかけられなくても、自分から勉強する"],["plan","目標から逆算して、自分で計画を進める"],["test","定期テストの直前に慌てず、復習まで終える"],["space","集中して机に向かう時間を増やす"],["solve","苦手な問題を一人で解けるようになる"]]],["今の勉強","今の勉強の様子に近いのは？",[["home","家で勉強する習慣はある"],["lost","机に向かっても、何をするか迷う"],["away","家より学校や図書館の方が集中できる"],["ask","自分で進められるが、質問できる人がいない"],["lesson","解説を読んでも、解き方が分からない"],["remote","通塾が難しく、自宅での勉強が中心"]]],["生活リズム","部活や習い事の予定は？",[["open","放課後は比較的自由に使える"],["few","週に何日かは、決まった予定がある"],["full","平日はほぼ毎日、部活や習い事がある"],["weekend","土日に試合や習い事が多い"],["vary","曜日や時期によって大きく変わる"],["unknown","まだ予定が分からない"]]]],{"light":["LIGHT",25000,"週3日までの自習と平日夜の質問対応。週1回の面談は含みません。","#plans","light"],"standard":["STANDARD",35000,"毎日使える自習室と平日夜の質問対応。週1回の面談は含みません。","#plans","standard"],"combo":["LIGHT＋学習マネジメント",40000,"週3日までの自習と週1回の面談。LIGHTの基本料から月¥5,000引きです。","#light-management","light"],"management":["MANAGEMENT",45000,"毎日使える自習室と週1回の面談。講師と学習計画を立て、進み具合を確認します。","#plans","management"],"meeting":["学習マネジメントのみ",20000,"週1回を目安に学習計画を見直します。オンライン面談も可能です。自習室の利用は含みません。","#management-only"],"lesson":["1対1個別指導",30000,"90分を月4回受ける場合の指導料です。オンラインにも対応。通塾プランの料金は含みません。","#instruction"]},20000,function matchPlan([issue,goal,state,schedule]){
+ const help=state==='lesson'||goal==='solve'&&state!=='ask'||issue==='hard'&&['home','remote'].includes(state);
+ const planning=goal==='plan'||goal==='test'||state==='lost'||['pace','club','score','unsure'].includes(issue)&&goal!=='space'||goal==='habit'&&state!=='ask';
+ const home=state==='remote'||state==='home'&&goal!=='space'&&issue!=='start';
+ const frequent=schedule==='open'&&(state==='away'||goal==='space'||issue==='start'&&state!=='home');
+ const study=frequent?'standard':'light', guided=frequent?'management':'combo';
+ let main,other,why,compare;
+ if(help){
+   main='lesson';
+   why=state==='lesson'?'解説のどの一行で迷うかを講師と確かめ、最後は自力で解き直す時間を取れます。':'苦手な問題を一緒に解きながら、どこで手が止まるかを特定できます。';
+   if(home||state==='lost'){
+     other='meeting';compare='解き方は分かっていて、復習の順番に迷う場合は面談だけでも始められます。';
+   }else{
+     other=study;compare='授業までは必要なく、分からないときに質問できれば進められる場合の候補です。';
+   }
+ }else if(home&&planning){
+   main='meeting';other=state==='remote'?'lesson':'combo';
+   why=state==='remote'?'自宅からオンラインで面談し、学校の課題と自分の勉強の優先順位を整理できます。':'家で勉強できているので、今の環境を活かして計画と振り返りだけを講師と行えます。';
+   compare=state==='remote'?'計画よりも教科の解説が必要なら、オンラインで受けられる個別指導もあります。':'自宅に加えて自習室や質問対応も使いたい場合の候補です。';
+ }else if(state==='remote'){
+   main='meeting';other='lesson';why='通塾が難しい場合は、オンライン面談で自宅学習の時間とやることを決められます。自習場所や教科の授業は含まれません。';
+   compare='教科の質問や解説が中心なら、オンライン個別指導を比べてください。';
+ }else{
+   main=planning?guided:study;
+   const room=frequent?'放課後に勉強場所を確保しやすい、利用日数に上限のないプランです。':'まずは空いている日に絞って、自習する場所を確保できます。';
+   why=planning?(goal==='test'||issue==='score'?'テスト範囲から逆算し、問題集を終える日と解き直す日を週ごとに確認できます。':'週1回、講師と「いつ、何を、どこまでやるか」を決めて、実行できたかを振り返れます。'):state==='ask'?'自分で進められるところは今のままにして、つまずいた問題を平日の夜に講師に質問できます。':room;
+   if(planning&&frequent){other='combo';compare='面談の頻度は同じです。自習室を使うのが週3日以内ならこちらで足ります。'}
+   else if(planning&&['full','vary','unknown'].includes(schedule)&&state!=='away'){
+     other='meeting';compare='通う時間が取りにくく、自宅で進められるなら面談のみも選べます。';
+   }else if(planning){
+     other='light';compare='自分で計画を立てられるなら、自習と質問対応だけで始められます。';
+   }else if(frequent){other='light';compare='自習室を使うのが週3日以内なら、同じ質問対応をより低い月額で利用できます。'}
+   else if(state==='ask'&&goal==='solve'){other='lesson';compare='質問対応だけでは解決しづらいときは、まとまった個別指導も選べます。'}
+   else {other='standard';compare='自習室を週4日以上使うようになったら、毎日利用できるこちらが候補です。'}
+ }
+ const actions={
+   start:'最初の1問を前日に決めておきましょう。',
+   pace:'予定どおりにいかなかった日も、翌日に回す量を決めておきます。',
+   club:'練習のある日は短い復習、休みの日は演習に分けてみましょう。',
+   score:'前回の答案から、次に解き直す問題を選びましょう。',
+   hard:'質問したい問題に印をつけておきましょう。',
+   unsure:'まず1週間、勉強できた時間と教材を記録してみましょう。'
+ };
+ const rhythm={
+   open:'放課後の開始時刻を決め、',few:'予定のない曜日を軸に、',full:'忙しい平日は短めにして、',weekend:'週末の負担を減らすために平日を使い、',vary:'週ごとに予定を確認して、',unknown:'予定が決まるまでは、'
+ };
+ const aims={habit:'毎回同じきっかけで机に向かいます。',plan:'一週間の課題を日ごとに分けます。',test:'テスト前に解き直しの時間を残します。',space:'スマホを離して集中できる時間を作ります。',solve:'一度教わった問題を見ずに解き直します。'};
+ const caution=schedule==='full'&&['light','standard','combo','management'].includes(main)?' 自習は土日も可能です。質問対応は平日18〜22時に限られます。':'';
+ return {main,other,why,compare,tip:rhythm[schedule]+aims[goal]+actions[issue]+caution};
+});</script><div class="editorial-pricing-intro"><figure><picture class=""><source type="image/webp" srcset="assets/photos/medistudy-management-meeting-640.webp 640w, assets/photos/medistudy-management-meeting-1280.webp 1280w" sizes="(max-width:760px) 86vw, 400px"><img src="assets/photos/medistudy-management-meeting-1280.webp" width="1280" height="960" alt="講師と生徒が向かい合い、学習について話し合うMedistudyの面談風景。" loading="lazy" decoding="async"></picture><figcaption>学習マネジメントの面談風景</figcaption></figure><div><p class="eyebrow">LEARNING SUPPORT</p><h2>毎日の勉強を、<br>一緒に整える。</h2><p>自習と質問対応に、週1回の面談や個別指導を組み合わせられます。</p><p class="editorial-plan-note"><a href="#light-management" style="text-decoration:underline">LIGHT＋学習マネジメントは月¥40,000</a></p><a class="text-link" href="#plans"><span>通塾プランを比較する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></div></section><nav class="pricing-index" aria-label="料金ページ内の案内"><a href="#plans"><small>02</small>通塾プラン<span aria-hidden="true">↘</span></a><a href="#instruction"><small>03</small>個別指導・併用割引<span aria-hidden="true">↘</span></a><a href="#other-learning"><small>04</small>学習マネジメントのみ・その他<span aria-hidden="true">↘</span></a><a href="#enrollment"><small>05</small>入会金・教材費<span aria-hidden="true">↘</span></a></nav><section class="section pricing-plans" id="plans" aria-labelledby="plans-title"><div class="section-top reveal"><p class="section-label"><span>02</span>通塾プラン</p><h2 id="plans-title">自習と質問に、<br>学習計画のサポートを。</h2><p>自習・質問対応・通塾管理システムは3プラン共通です。</p></div><div class="course-tabs" data-default-course="management" aria-label="通塾コースの選択" hidden><button type="button" id="tab-light" aria-controls="course-light"><span>LIGHT</span><small>週3日まで通塾</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥25,000</span><span class="tab-price-period"> / 月（税込）</span></small></button><button type="button" id="tab-management" aria-controls="course-management"><span>MANAGEMENT</span><small>週1回の面談付き</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥45,000</span><span class="tab-price-period"> / 月（税込）</span></small></button><button type="button" id="tab-standard" aria-controls="course-standard"><span>STANDARD</span><small>毎日通える空間＋質問対応</small><small class="pricing-tab-fee"><span class="tab-price-amount">¥35,000</span><span class="tab-price-period"> / 月（税込）</span></small></button></div><div class="course-panels"><article class="course-detail" id="course-light" aria-labelledby="course-light-title"><div><p class="eyebrow">LIGHT</p><h3 id="course-light-title">週3日までの通塾で、学習を習慣に。</h3><p>自習と質問対応を週3日まで利用できます。学習マネジメントは追加で選べます。</p><p class="pricing-meeting"><a style="text-decoration:underline" href="#light-management">学習マネジメントの追加料金を見る</a></p></div><div class="course-right"><p class="price"><span>¥</span><strong>25,000</strong><span>/ 月（税込）</span></p><ul><li>通塾日数｜週3日まで</li><li>開校時間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?LIGHT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">LIGHTをLINEで相談する</a></div></article><article class="course-detail" id="course-management" aria-labelledby="course-management-title"><div><p class="eyebrow">MANAGEMENT</p><h3 id="course-management-title">勉強の進め方も<wbr>相談したい方へ。</h3><p>毎日通えるSTANDARDに、週1回の面談と学習計画の見直しが加わります。</p></div><div class="course-right"><p class="price"><span>¥</span><strong>45,000</strong><span>/ 月（税込）</span></p><ul><li>毎日通える空間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li><li>週1回の面談</li><li>学習計画の作成・振り返り・修正</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?MANAGEMENT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">MANAGEMENTをLINEで相談する</a></div></article><article class="course-detail" id="course-standard" aria-labelledby="course-standard-title"><div><p class="eyebrow">STANDARD</p><h3 id="course-standard-title">勉強する場所が<wbr>ほしい方へ。</h3><p>毎日通える空間と、平日夜の質問対応で、日々の勉強を支えます。</p></div><div class="course-right"><p class="price"><span>¥</span><strong>35,000</strong><span>/ 月（税込）</span></p><ul><li>毎日通える空間｜7:00〜22:00</li><li>質問対応｜平日18:00〜22:00</li><li>通塾管理システムの利用</li></ul><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談を予約する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-campus" href="https://line.me/R/oaMessage/%40476zgsok/?STANDARD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E7%9B%B8%E8%AB%87%E3%81%97%E3%81%9F%E3%81%84%E3%81%A7%E3%81%99%E3%80%82">STANDARDをLINEで相談する</a></div></article></div><p class="price-note">宝町校・西広島校 共通｜開校時間 7:00〜22:00 ／ 質問対応 平日18:00〜22:00</p><aside class="light-combo" id="light-management" aria-labelledby="light-combo-title">
     <h3 id="light-combo-title">LIGHT＋<wbr>学習マネジメント</h3>
     <p class="combo-total">月<strong>¥40,000</strong>（税込）</p>
     <p>週3日までの通塾と週1回の面談。<br>LIGHTの基本料が月<strong>¥5,000引き</strong>になります。</p>
@@ -91,8 +259,12 @@
       <div><dt>学習マネジメント</dt><dd>＋¥20,000</dd></div>
       <div><dt>月額合計（税込）</dt><dd>¥40,000</dd></div></dl>
       <p>入会金は別途かかります。<a href="#enrollment">入会時の費用を見る</a></p>
-    </details></aside><details class="pricing-comparison"><summary>3つの通塾プランを比較する<span aria-hidden="true">＋</span></summary><p class="comparison-scroll-hint">表は左右にスワイプしてご覧いただけます。</p><div class="pricing-comparison-scroll" role="region" aria-label="3つの通塾プランの比較表" tabindex="0"><table><caption class="sr-only">LIGHT・STANDARD・MANAGEMENTの料金とサポート</caption><thead><tr><th scope="col">サポート</th><th scope="col">LIGHT</th><th scope="col">MANAGEMENT</th><th scope="col">STANDARD</th></tr></thead><tbody><tr><th scope="row">月額（税込）</th><td>¥25,000</td><td>¥45,000</td><td>¥35,000</td></tr><tr><th scope="row">通塾日数</th><td>週3日まで</td><td>毎日</td><td>毎日</td></tr><tr><th scope="row">開校時間</th><td>7:00〜22:00</td><td>7:00〜22:00</td><td>7:00〜22:00</td></tr><tr><th scope="row">質問対応時間</th><td>平日18:00〜22:00</td><td>平日18:00〜22:00</td><td>平日18:00〜22:00</td></tr><tr><th scope="row">通塾管理システム</th><td>利用できます</td><td>利用できます</td><td>利用できます</td></tr><tr><th scope="row">週1回の面談・学習計画</th><td>追加可（別料金）</td><td>含まれます</td><td>含まれません</td></tr></tbody></table></div></details><p class="ms-reading">個別指導は別料金です。<br><a href="#instruction">個別指導の併用例</a>　<a href="#management-only">学習マネジメントのみ</a></p></section><section class="section pricing-instruction" id="instruction" aria-labelledby="instruction-title"><div class="section-top reveal"><p class="section-label"><span>03</span>1対1個別指導</p><h2 id="instruction-title">苦手な科目は、<br><span class="keep-together">1対1</span>でじっくり。</h2><p>広島大学医学部医学科の講師が1対1で指導します。</p></div><p class="pricing-online-note">オンラインにも対応しています。</p><div class="pricing-lesson-fees"><div class="reveal"><h3>90分</h3><p><strong>¥7,500</strong> / 回</p></div><div class="reveal" id="instruction-120"><h3>120分</h3><p><strong>¥9,000</strong> / 回</p></div></div><p class="lesson-condition lesson-condition-center">※個別指導は、原則月4回以上の受講となります。</p><aside class="pricing-discount reveal" aria-labelledby="discount-title"><p>通塾プランと個別指導の併用で、</p><h3 id="discount-title">通塾料金から<wbr><span class="pricing-discount-amount">月額¥5,000OFF。</span></h3><div class="pricing-discount-fees"><p><span>LIGHT</span><strong>¥20,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p><p><span>MANAGEMENT</span><strong>¥40,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p><p><span>STANDARD</span><strong>¥30,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p></div><p class="pricing-discount-note">割引は通塾料金に適用されます。個別指導料は、受講回数に応じて別途かかります。</p><p class="pricing-discount-note">例　STANDARD＋個別90分×月4回<br>割引後の通塾料¥30,000＋個別指導料¥30,000（¥7,500×4回）<br>月額合計 ¥60,000（税込・入会金別）</p></aside></section><section class="section pricing-other" id="other-learning" aria-labelledby="other-learning-title"><div class="section-top reveal"><p class="section-label"><span>04</span>その他の学び方</p><h2 id="other-learning-title">通い方や目的に合わせた、<br>学び方も。</h2><p>面談のみの受講や、中学受験の個別指導、家庭教師も選べます。</p></div><div class="pricing-other-rows"><article class="pricing-other-row reveal" id="management-only"><span id="online" class="anchor-alias" aria-hidden="true"></span><div><p class="eyebrow">01</p><h3>学習マネジメントのみ</h3><p class="pricing-other-title">学習の計画と見直しに、サポートを。</p></div><div><p class="pricing-other-price">¥20,000 / 月</p><p class="pricing-fee-note">原則月4回（週1回）の面談｜原則対面・オンラインも可能</p><p class="pricing-other-body">講師と1対1で、計画と勉強の進め方を見直します。</p><p class="pricing-fee-note"><a style="text-decoration:underline" href="#light-management">LIGHTと組み合わせる場合の料金</a></p><a class="text-link" href="features.html#management"><span>学習マネジメントについて</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article><article class="pricing-other-row reveal" id="junior"><div><p class="eyebrow">02</p><h3>Medistudy Junior</h3><p class="pricing-other-title">中学受験を、1対1で支える。</p></div><div><p class="pricing-other-price">90分 ¥7,500〜</p><p class="lesson-condition">※Medistudy Juniorは、原則月4回以上の受講となります。</p><p class="pricing-other-body">名門・難関中学の入試を突破した広大医学部生のみが指導。集団塾だけでは解決しきれない「分からない」や「苦手」を、一つずつ解決します。</p><a class="text-link" href="junior.html#junior-price"><span>Juniorの月額例を見る</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article><article class="pricing-other-row reveal" id="tutor"><div><p class="eyebrow">03</p><h3>家庭教師</h3><p class="pricing-other-title">広大医学部生の指導を、ご自宅で。</p></div><div><p class="pricing-other-price">60分あたり ¥4,500</p><p class="pricing-fee-note">交通費は別途</p><p class="lesson-condition">※家庭教師は、月4回・1回90分以上での受講となります。</p><p class="pricing-other-body">講師がご自宅を訪問し、一人ひとりに合わせて1対1で指導します。</p><a class="text-link" href="tutor.html#tutor-price"><span>月額例と訪問の相談方法を見る</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article></div></section><section class="section pricing-extra" id="enrollment" aria-labelledby="enrollment-title"><div class="section-top reveal"><p class="section-label"><span>05</span>入会金・教材費</p><h2 id="enrollment-title">入会時にかかる費用。</h2><p>月額・指導料とは別に、入会金がかかります。家庭教師をご利用の場合は、交通費も別途必要です。</p></div><dl class="pricing-extra-fees"><div class="reveal"><dt>入会金</dt><dd><span class="pricing-extra-amount">¥20,000<small>入会時（税込）</small></span><p class="pricing-extra-description">月謝とは別に、入会時に一度かかります。</p></dd></div><div class="reveal"><dt>教材費</dt><dd><span class="pricing-extra-amount">なし</span><p class="pricing-extra-description">教材費はかかりません。</p></dd></div><div class="reveal"><dt>家庭教師の交通費</dt><dd><span class="pricing-extra-amount">別途</span><p class="pricing-extra-description">家庭教師の交通費は、指導料とは別途かかります。</p></dd></div></dl></section><section class="section closing pricing-consultation" id="consultation" aria-labelledby="consultation-title"><div class="reveal"><p class="section-label"><span>06</span>無料体験・学習相談</p><h2 id="consultation-title">自分に合うコースを、<br>一緒に考えましょう。</h2><p>今の勉強の状況や、目標をお聞かせください。<br>必要なサポートを一緒に整理します。</p><p class="closing-reassurance">入塾を決めていなくても大丈夫です。</p><a class="contact contact-large" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・学習相談を申し込む</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="text-link consultation-line-link" href="https://lin.ee/v0ducY4"><span>公式LINEで相談する</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><p class="closing-meta">体験フォームからお申し込みいただけます。<br>宝町校 ｜ 西広島校</p></div></section></main><footer class="footer"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>勉強を日常に。</span></a><nav aria-label="フッターナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html" aria-current="page">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><small>© Medistudy</small><a class="back-top" href="#main" aria-label="ページの先頭へ">↑</a><aside class="side-rail" aria-label="Medistudyのメッセージ"><span class="rail-number" aria-hidden="true">01</span><button class="rail-note-trigger" type="button" aria-haspopup="dialog" aria-controls="message-note" aria-label="Medistudyからのメッセージを開く" hidden><span class="rail-word" aria-hidden="true">Medistudy</span><span class="rail-touch" aria-hidden="true">OPEN NOTE</span></button><span class="rail-static" aria-hidden="true">Medistudy</span><span class="rail-rule" aria-hidden="true"></span><span class="rail-caption" aria-hidden="true">LEARN.<br>THINK.<br>GROW.</span></aside></footer><dialog id="message-note" class="message-note" aria-labelledby="note-title" aria-describedby="note-accessible-text"><div class="note-top"><span id="note-title">Medistudyから、あなたへ。</span><button class="note-close" type="button" aria-label="ノートを閉じる" autofocus>×</button></div><p id="note-accessible-text" class="sr-only">もう、一人で悩まなくていい。わからない日も、うまくいかない日も。あなたには、私たちがついている。Medistudy</p><div class="note-paper"><div class="note-lines" aria-hidden="true"><div class="note-row"><span>もう、一人で悩まなくていい。</span></div><div class="note-row note-gap"><span>わからない日も、</span></div><div class="note-row"><span>うまくいかない日も。</span></div><div class="note-row note-gap"><span>あなたには、</span></div><div class="note-row"><span>私たちがついている。</span></div><div class="note-row note-signature"><span>Medistudy</span></div></div><svg class="note-pen" viewBox="0 0 36 64" width="24" height="46" aria-hidden="true"><path d="M4 58L8 40 24 6Q26 2 30 4Q34 6 32 10L16 44Z" fill="currentColor"/><path d="M8 40L16 44 4 58Z" fill="#c4cbd0"/><path d="M4 58L7 51" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="note-bottom"><span>あなたのそばに、Medistudy。</span><button class="note-skip" type="button">全文を読む</button></div></dialog><nav class="visit-dock" aria-label="体験予約とLINE相談" hidden><a href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header">無料体験・相談</a><a href="https://lin.ee/v0ducY4">LINEで相談</a></nav>
- <script>(()=>{const dock=document.querySelector('.visit-dock'),end=document.querySelector('main .closing'),menu=document.querySelector('#mobile-nav');
- const refresh=()=>{dock.hidden=scrollY<innerHeight*.65||end.getBoundingClientRect().top<innerHeight*.75||!menu.hidden};
- if(end&&menu){refresh();addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);addEventListener('pageshow',refresh);new MutationObserver(refresh).observe(menu,{attributes:true,attributeFilter:['hidden']});}
+    </details></aside><details class="pricing-comparison"><summary>3つの通塾プランを比較する<span aria-hidden="true">＋</span></summary><p class="comparison-scroll-hint">表は左右にスワイプしてご覧いただけます。</p><div class="pricing-comparison-scroll" role="region" aria-label="3つの通塾プランの比較表" tabindex="0"><table><caption class="sr-only">LIGHT・STANDARD・MANAGEMENTの料金とサポート</caption><thead><tr><th scope="col">サポート</th><th scope="col">LIGHT</th><th scope="col">MANAGEMENT</th><th scope="col">STANDARD</th></tr></thead><tbody><tr><th scope="row">月額（税込）</th><td>¥25,000</td><td>¥45,000</td><td>¥35,000</td></tr><tr><th scope="row">通塾日数</th><td>週3日まで</td><td>毎日</td><td>毎日</td></tr><tr><th scope="row">開校時間</th><td>7:00〜22:00</td><td>7:00〜22:00</td><td>7:00〜22:00</td></tr><tr><th scope="row">質問対応時間</th><td>平日18:00〜22:00</td><td>平日18:00〜22:00</td><td>平日18:00〜22:00</td></tr><tr><th scope="row">通塾管理システム</th><td>利用できます</td><td>利用できます</td><td>利用できます</td></tr><tr><th scope="row">週1回の面談・学習計画</th><td>追加可（別料金）</td><td>含まれます</td><td>含まれません</td></tr></tbody></table></div></details><p class="ms-reading">個別指導は別料金です。<br><a href="#instruction">個別指導の併用例</a>　<a href="#management-only">学習マネジメントのみ</a></p></section><section class="section pricing-instruction" id="instruction" aria-labelledby="instruction-title"><div class="section-top reveal"><p class="section-label"><span>03</span>1対1個別指導</p><h2 id="instruction-title">苦手な科目は、<br><span class="keep-together">1対1</span>でじっくり。</h2><p>広島大学医学部医学科の講師が1対1で指導します。</p></div><p class="pricing-online-note">オンラインにも対応しています。</p><div class="pricing-lesson-fees"><div class="reveal"><h3>90分</h3><p><strong>¥7,500</strong> / 回</p></div><div class="reveal" id="instruction-120"><h3>120分</h3><p><strong>¥9,000</strong> / 回</p></div></div><p class="lesson-condition lesson-condition-center">※個別指導は、原則月4回以上の受講となります。</p><aside class="pricing-discount reveal" aria-labelledby="discount-title"><p>通塾プランと個別指導の併用で、</p><h3 id="discount-title">通塾料金から<wbr><span class="pricing-discount-amount">月額¥5,000OFF。</span></h3><div class="pricing-discount-fees"><p><span>LIGHT</span><strong>¥20,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p><p><span>MANAGEMENT</span><strong>¥40,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p><p><span>STANDARD</span><strong>¥30,000<small> / 月（税込）</small></strong><span>＋ 個別指導料</span></p></div><p class="pricing-discount-note">割引は通塾料金に適用されます。個別指導料は、受講回数に応じて別途かかります。</p><p class="pricing-discount-note">例　STANDARD＋個別90分×月4回<br>割引後の通塾料¥30,000＋個別指導料¥30,000（¥7,500×4回）<br>月額合計 ¥60,000（税込・入会金別）</p></aside></section><section class="section pricing-other" id="other-learning" aria-labelledby="other-learning-title"><div class="section-top reveal"><p class="section-label"><span>04</span>その他の学び方</p><h2 id="other-learning-title">通い方や目的に合わせた、<br>学び方も。</h2><p>面談のみの受講や、中学受験の個別指導、家庭教師も選べます。</p></div><div class="pricing-other-rows"><article class="pricing-other-row reveal" id="management-only"><span id="online" class="anchor-alias" aria-hidden="true"></span><div><p class="eyebrow">01</p><h3>学習マネジメントのみ</h3><p class="pricing-other-title">学習の計画と見直しに、サポートを。</p></div><div><p class="pricing-other-price">¥20,000 / 月</p><p class="pricing-fee-note">原則月4回（週1回）の面談｜原則対面・オンラインも可能</p><p class="pricing-other-body">講師と1対1で、計画と勉強の進め方を見直します。</p><p class="pricing-fee-note"><a style="text-decoration:underline" href="#light-management">LIGHTと組み合わせる場合の料金</a></p><a class="text-link" href="features.html#management"><span>学習マネジメントについて</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article><article class="pricing-other-row reveal" id="junior"><div><p class="eyebrow">02</p><h3>Medistudy Junior</h3><p class="pricing-other-title">中学受験を、1対1で支える。</p></div><div><p class="pricing-other-price">90分 ¥7,500〜</p><p class="lesson-condition">※Medistudy Juniorは、原則月4回以上の受講となります。</p><p class="pricing-other-body">名門・難関中学の入試を突破した広大医学部生のみが指導。集団塾だけでは解決しきれない「分からない」や「苦手」を、一つずつ解決します。</p><a class="text-link" href="junior.html#junior-price"><span>Juniorの月額例を見る</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article><article class="pricing-other-row reveal" id="tutor"><div><p class="eyebrow">03</p><h3>家庭教師</h3><p class="pricing-other-title">広大医学部生の指導を、ご自宅で。</p></div><div><p class="pricing-other-price">60分あたり ¥4,500</p><p class="pricing-fee-note">交通費は別途</p><p class="lesson-condition">※家庭教師は、月4回・1回90分以上での受講となります。</p><p class="pricing-other-body">講師がご自宅を訪問し、一人ひとりに合わせて1対1で指導します。</p><a class="text-link" href="tutor.html#tutor-price"><span>月額例と訪問の相談方法を見る</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></div></article></div></section><section class="section pricing-extra" id="enrollment" aria-labelledby="enrollment-title"><div class="section-top reveal"><p class="section-label"><span>05</span>入会金・教材費</p><h2 id="enrollment-title">入会時にかかる費用。</h2><p>月額・指導料とは別に、入会金がかかります。家庭教師をご利用の場合は、交通費も別途必要です。</p></div><dl class="pricing-extra-fees"><div class="reveal"><dt>入会金</dt><dd><span class="pricing-extra-amount">¥20,000<small>入会時（税込）</small></span><p class="pricing-extra-description">月謝とは別に、入会時に一度かかります。</p></dd></div><div class="reveal"><dt>教材費</dt><dd><span class="pricing-extra-amount">なし</span><p class="pricing-extra-description">教材費はかかりません。</p></dd></div><div class="reveal"><dt>家庭教師の交通費</dt><dd><span class="pricing-extra-amount">別途</span><p class="pricing-extra-description">家庭教師の交通費は、指導料とは別途かかります。</p></dd></div></dl></section><section class="section closing pricing-consultation" id="consultation" aria-labelledby="consultation-title"><div class="reveal"><p class="section-label"><span>06</span>無料体験・学習相談</p><h2 id="consultation-title">自分に合うコースを、<br>一緒に考えましょう。</h2><p>今の勉強の状況や、目標をお聞かせください。<br>必要なサポートを一緒に整理します。</p><p class="closing-reassurance">入塾を決めていなくても大丈夫です。</p><div class="visit-pair"><a class="visit-book" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><path d="M8 3v4m8-4v4M3.5 10h17M8.8 15.5l2.1 2 4.5-4.5"/></svg><span>無料体験・相談を予約</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a><a class="visit-line" href="https://lin.ee/v0ducY4"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 11c0 4.5-4.1 8-9.5 8a11 11 0 0 1-3.6-.6l-5 2.2 1.5-4.7A7.5 7.5 0 0 1 2.5 11c0-4.4 4.2-8 9.5-8s9.5 3.6 9.5 8Z"/><path d="M8.4 11h.1m3.5 0h.1m3.5 0h.1" stroke-width="2.2"/></svg><span>公式LINEで相談する</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a></div><p class="closing-meta">体験フォームからお申し込みいただけます。<br>宝町校 ｜ 西広島校</p></div></section></main><footer class="footer"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>勉強を日常に。</span></a><nav aria-label="フッターナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html" aria-current="page">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><small>© Medistudy</small><a class="back-top" href="#main" aria-label="ページの先頭へ">↑</a><aside class="side-rail" aria-label="Medistudyのメッセージ"><span class="rail-number" aria-hidden="true">01</span><button class="rail-note-trigger" type="button" aria-haspopup="dialog" aria-controls="message-note" aria-label="Medistudyからのメッセージを開く" hidden><span class="rail-word" aria-hidden="true">Medistudy</span><span class="rail-touch" aria-hidden="true">OPEN NOTE</span></button><span class="rail-static" aria-hidden="true">Medistudy</span><span class="rail-rule" aria-hidden="true"></span><span class="rail-caption" aria-hidden="true">LEARN.<br>THINK.<br>GROW.</span></aside></footer><dialog id="message-note" class="message-note" aria-labelledby="note-title" aria-describedby="note-accessible-text"><div class="note-top"><span id="note-title">Medistudyから、あなたへ。</span><button class="note-close" type="button" aria-label="ノートを閉じる" autofocus>×</button></div><p id="note-accessible-text" class="sr-only">もう、一人で悩まなくていい。わからない日も、うまくいかない日も。あなたには、私たちがついている。Medistudy</p><div class="note-paper"><div class="note-lines" aria-hidden="true"><div class="note-row"><span>もう、一人で悩まなくていい。</span></div><div class="note-row note-gap"><span>わからない日も、</span></div><div class="note-row"><span>うまくいかない日も。</span></div><div class="note-row note-gap"><span>あなたには、</span></div><div class="note-row"><span>私たちがついている。</span></div><div class="note-row note-signature"><span>Medistudy</span></div></div><svg class="note-pen" viewBox="0 0 36 64" width="24" height="46" aria-hidden="true"><path d="M4 58L8 40 24 6Q26 2 30 4Q34 6 32 10L16 44Z" fill="currentColor"/><path d="M8 40L16 44 4 58Z" fill="#c4cbd0"/><path d="M4 58L7 51" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="note-bottom"><span>あなたのそばに、Medistudy。</span><button class="note-skip" type="button">全文を読む</button></div></dialog><nav class="visit-dock" aria-label="体験予約とLINE相談" hidden><a class="visit-book" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="1.5"/><path d="M8 3v4m8-4v4M3.5 10h17M8.8 15.5l2.1 2 4.5-4.5"/></svg><span>無料体験・相談</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a><a class="visit-line" href="https://lin.ee/v0ducY4"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 11c0 4.5-4.1 8-9.5 8a11 11 0 0 1-3.6-.6l-5 2.2 1.5-4.7A7.5 7.5 0 0 1 2.5 11c0-4.4 4.2-8 9.5-8s9.5 3.6 9.5 8Z"/><path d="M8.4 11h.1m3.5 0h.1m3.5 0h.1" stroke-width="2.2"/></svg><span>LINEで相談</span><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h19l-6-6"/></svg></a></nav>
+ <script>(()=>{
+ const dock=document.querySelector('.visit-dock'),end=document.querySelector('main .closing'),menu=document.querySelector('#mobile-nav'),guide=document.querySelector('#plan-guide');
+ const refresh=()=>{
+  const inside=guide&&guide.getBoundingClientRect().top<innerHeight*.7&&guide.getBoundingClientRect().bottom>100;
+  dock.hidden=!!(inside||scrollY<innerHeight*.65||end.getBoundingClientRect().top<innerHeight*.8||!menu.hidden);
+ };
+ if(end&&menu){refresh();addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);addEventListener('pageshow',refresh);new MutationObserver(refresh).observe(menu,{attributes:true,attributeFilter:['hidden']});if(guide&&window.ResizeObserver)new ResizeObserver(refresh).observe(guide)}
  })()</script></body></html>
