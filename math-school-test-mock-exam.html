@@ -39,7 +39,7 @@
     document.head.appendChild(tag);
   }
   function stop() {
-    window[disabled] = true;
+    if (active) window[disabled] = true;
     for (const name of ['_ga', '_ga_' + id.slice(2)]) {
       for (const scope of ['', '; Domain=medistudy.jp']) {
         try { document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax' + scope; } catch {}
