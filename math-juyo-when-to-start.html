@@ -1,0 +1,269 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script data-ms-ga4>(function initialiseAnalytics(id) {
+  if (location.origin !== 'https://medistudy.jp') return;
+  const key = 'medistudy.analytics.v1';
+  const disabled = 'ga-disable-' + id;
+  let active = false;
+
+  function readChoice() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    window.dataLayer = window.dataLayer || [];
+    const gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    let referrer = '';
+    if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (/^https?:$/.test(ref.protocol)) {
+          referrer = ref.origin + (ref.origin === location.origin ? ref.pathname : '/');
+        }
+      } catch { /* Do not fall back to the full referrer. */ }
+    }
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: referrer
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.referrerPolicy = 'origin';
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+  }
+  function stop() {
+    if (active) window[disabled] = true;
+    for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+      for (const scope of ['', '; Domain=medistudy.jp']) {
+        try { document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax' + scope; } catch {}
+      }
+    }
+    // Remove the loaded library and its event listeners after a change of mind.
+    if (active) location.reload();
+  }
+  function show(choice) {
+    const panel = document.getElementById('ms-analytics');
+    if (!panel) return;
+    const status = panel.querySelector('[role="status"]');
+    const known = choice === 'yes' || choice === 'no';
+    panel.hidden = !status && known;
+    if (status) {
+      status.textContent = !known ? '未選択のため、計測は停止中です。' :
+        choice === 'yes' ? 'このブラウザでは計測を許可しています。' : 'このブラウザでは計測を停止しています。';
+      panel.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === choice)));
+    }
+  }
+  function sync() {
+    const choice = readChoice();
+    show(choice);
+    if (choice === 'yes') start();
+    else if (active || choice === 'no') stop();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.getElementById('ms-analytics');
+    if (!panel) return;
+    panel.addEventListener('click', event => {
+      const choice = event.target.closest('button')?.value;
+      if (choice !== 'yes' && choice !== 'no') return;
+      try {
+        localStorage.setItem(key, choice);
+        panel.querySelector('.ms-error').hidden = true;
+      } catch {
+        panel.querySelector('.ms-error').hidden = false;
+        if (active) stop();
+        return;
+      }
+      sync();
+    });
+    sync();
+  }, { once: true });
+  window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  if (readChoice() === 'yes') start();
+})('G-TR0Y3LV9BG');</script><style>
+#ms-analytics[hidden],#ms-analytics [hidden]{display:none!important}
+#ms-analytics{font:400 14px/1.75 'Zen Kaku Gothic New',sans-serif;color:#11273c;letter-spacing:.02em;text-align:left;overflow-wrap:anywhere}
+body:has(#ms-analytics.ms-prompt:not([hidden])){padding-bottom:min(204px,70vh)}
+#ms-analytics.ms-prompt{position:fixed;z-index:39;right:clamp(12px,2.4vw,36px);bottom:max(12px,env(safe-area-inset-bottom));width:min(410px,100% - 24px);max-height:65vh;overflow:auto;background:#fffdf9;border:1px solid #d8d0c5;padding:16px 20px;box-shadow:0 5px 22px #11273c0d}
+#ms-analytics a,.ms-privacy-link{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+#ms-analytics .ms-choices{display:flex;gap:12px;margin-top:12px;max-width:410px}
+#ms-analytics button{cursor:pointer;flex:1;min-height:44px;padding:5px 4px;border-radius:24px;border:1px solid #52636c;background:transparent;font:500 15px/1.6 'Shippori Mincho',serif;color:#11273c}
+#ms-analytics button:is(:hover,[aria-pressed=true]){background:#11273c;color:white}
+#ms-analytics :focus-visible{outline:2px solid #15665f;outline-offset:3px}
+footer a.ms-privacy-link{font:400 14px/1.8 'Zen Kaku Gothic New',sans-serif;color:#455865;display:inline-flex;align-items:center;min-height:40px;align-self:center}
+footer:not(.footer) a.ms-privacy-link{align-self:flex-start;min-height:24px}
+@media(max-width:620px){#ms-analytics.ms-prompt{right:12px;padding:13px 16px}footer:not(.footer) a.ms-privacy-link{min-height:40px}}
+</style><title>数学重要問題集はいつから始める？ 理系のＡ問題で確かめる開始の目安｜Medistudy</title><meta name="description" content="数学重要問題集は高２の冬から使える？ 数研出版の2027年版理系を例に、Ａ問題で止まったときの戻り方と、解き直しを含む１週間の使い方を紹介します。"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://medistudy.jp/math-juyo-when-to-start.html"><meta property="og:type" content="article"><meta property="og:title" content="数学重要問題集はいつから始める？ 理系のＡ問題で確かめる開始の目安｜Medistudy"><meta property="og:description" content="数学重要問題集は高２の冬から使える？ 数研出版の2027年版理系を例に、Ａ問題で止まったときの戻り方と、解き直しを含む１週間の使い方を紹介します。"><meta property="og:url" content="https://medistudy.jp/math-juyo-when-to-start.html"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="Medistudy"><meta name="theme-color" content="#f3ede3"><link rel="icon" href="assets/brand/icon-32.png"><link rel="stylesheet" href="assets/css/fonts.css"><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3ede3;color:#11273c;font:16px/2 "Zen Kaku Gothic New",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-underline-offset:6px}button{font:inherit;color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif;font-weight:500}h1{font-size:clamp(36px,4.5vw,57px);line-height:1.65;letter-spacing:.045em;margin:15px 0 20px}h2{font-size:30px;line-height:1.75}h3{font-size:24px;line-height:1.75;margin:16px 0 14px}.switcher{padding:12px 20px;background:#11273c;color:#fff;display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;font-size:14px}.switcher a{padding:5px 10px;text-decoration:none;border-bottom:1px solid transparent}.switcher a[aria-current=page]{border-color:#fff}.preview-note{text-align:center;font-size:13px;color:#5f6d77;padding:12px 20px;margin:0;border-bottom:1px solid #d8d0c5}.header{max-width:1180px;margin:auto;padding:32px 26px 20px;text-align:center}.logo{display:block;width:205px;margin:auto}.logo img{height:auto}.site-nav{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:24px 0 0;padding-bottom:22px;border-bottom:1px solid #d8d0c5;font:15px/1.8 "Shippori Mincho",serif}.site-nav a{text-decoration:none}.hero{text-align:center;max-width:780px;margin:auto;padding:65px 24px 42px}.eyebrow{font-size:13px;letter-spacing:.15em;color:#5f6d77}.hero p{color:#5f6d77;margin:0}.wrap{max-width:1120px;padding:0 26px;margin:auto}.filters{display:flex;justify-content:center;gap:14px;border-bottom:1px solid #d8d0c5;padding:16px 0 28px;margin-bottom:45px;flex-wrap:wrap}.filters button{background:transparent;border:1px solid #bfb5a6;border-radius:30px;padding:8px 23px;cursor:pointer;min-height:44px}.filters button[aria-pressed=true]{background:#11273c;border-color:#11273c;color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.entry{min-width:0}.thumb{display:block;aspect-ratio:16/10;overflow:hidden;background:#e4ddd2}.thumb img{transition:transform .5s}.entry:hover .thumb img{transform:scale(1.025)}.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;line-height:1.9;color:#5f6d77;margin-top:20px;font-variant-numeric:tabular-nums}.category{color:#11273c;font-size:14px}.entry h3 a{text-decoration:none}.intro{color:#5f6d77;margin:0 0 18px;font-size:16px}.author{font-size:13px;color:#5f6d77;padding-top:14px;border-top:1px solid #d8d0c5;margin:0}.read{display:inline-block;font-family:"Shippori Mincho",serif;margin-top:16px;padding:5px 0;text-decoration:none;border-bottom:1px solid #9a8d7d}.section-caption{font-size:14px;color:#5f6d77;text-align:center;margin:55px 0 0}.layout-b .listing{max-width:920px;margin:auto}.layout-b .entry{display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;padding:32px 0;border-bottom:1px solid #d8d0c5}.layout-b .entry:first-child{padding-top:0}.layout-b .meta{margin:0}.layout-b h3{margin:10px 0}.layout-b .author{border:0;padding:0}.layout-b .intro{margin-bottom:12px}.layout-b .thumb{aspect-ratio:4/3}.layout-c .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.layout-c .entry:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:60px;align-items:center;padding-bottom:40px;border-bottom:1px solid #d8d0c5}.layout-c .entry:first-child .thumb{aspect-ratio:4/3}.layout-c .entry:first-child h3{font-size:34px}.layout-c .entry:first-child .meta{margin-top:0}.empty{padding:30px;text-align:center}.bottom{max-width:760px;text-align:center;margin:100px auto 80px;border-top:1px solid #d8d0c5;padding-top:44px}.bottom p{color:#5f6d77}.button{display:inline-block;background:#11273c;color:white;border-radius:40px;padding:12px 28px;text-decoration:none;font-family:"Shippori Mincho",serif}footer{max-width:1120px;border-top:1px solid #d8d0c5;padding:28px 26px;margin:70px auto 0;color:#5f6d77;font-size:13px;display:flex;justify-content:space-between;gap:20px}.article{max-width:750px;margin:auto;padding:0 26px}.article-hero{padding-top:60px}.article h1{font-size:clamp(30px,3.5vw,45px)}.article .meta{justify-content:flex-start;flex-wrap:wrap;gap:8px 25px}.byline{display:flex;gap:17px;align-items:center;border-block:1px solid #d8d0c5;padding:20px 0;margin:28px 0}.author-mark{border-radius:50%;background:#e3d9ca;min-width:52px;height:52px;text-align:center;line-height:52px;font-family:"Shippori Mincho",serif}.byline p{margin:0;font-size:14px}.byline small{color:#5f6d77}.article-photo{aspect-ratio:16/10;margin:30px 0}.article section{margin:50px 0}.article section h2{font-size:27px}.toc{padding:20px 24px;background:#f9f6f1;margin-top:30px}.toc a{display:block;padding:7px 0;font-size:15px}.related-list{display:grid;grid-template-columns:1fr 1fr;gap:28px}.related-list h3{font-size:20px}a:focus-visible,button:focus-visible{outline:2px solid #887457;outline-offset:5px}[hidden]{display:none!important}.hub{padding:70px 26px;max-width:1120px;margin:auto}.hub>h1,.hub>p{text-align:center}.option{border-top:1px solid #d8d0c5;padding:28px 0;display:grid;grid-template-columns:120px 1fr auto;gap:30px;align-items:center}.option p{margin:0;color:#5f6d77}.option h2{margin:0}.option small{font-size:14px}.option>a{white-space:nowrap}.choice{margin:40px auto;max-width:720px;padding:25px 0;border-top:1px solid #d8d0c5}.mock{background:#f9f6f1;height:94px;display:flex;gap:6px;padding:10px;align-items:center}.mock i{background:#d8cabb;display:block;width:30%;height:65px}.mock.b{flex-direction:column}.mock.b i{width:100%;height:18px}.mock.c{flex-wrap:wrap}.mock.c i:first-child{width:100%;height:34px}.mock.c i{height:25px;width:46%}@media(max-width:760px){.switcher{gap:4px 12px}.switcher span{width:100%;text-align:center}.switcher a{font-size:13px;padding:3px 5px}.header{padding-top:24px}.logo{width:175px}.site-nav{gap:9px 20px;font-size:14px}.hero{padding-top:40px}.hero h1{font-size:36px}.wrap{padding-inline:22px}.grid,.layout-c .grid{grid-template-columns:1fr;gap:40px}.filters{gap:8px;margin-bottom:30px;padding-bottom:22px}.filters button{padding:7px 15px;font-size:14px}.layout-b .entry{grid-template-columns:110px minmax(0,1fr);gap:18px;padding:25px 0}.layout-b .entry h3{font-size:20px}.layout-b .intro{display:none}.layout-b .meta{display:block}.layout-b .meta time{display:block}.layout-b .author{font-size:12px}.layout-b .read{font-size:14px}.layout-c .entry:first-child{grid-template-columns:1fr;gap:22px;grid-column:auto;padding-bottom:30px}.layout-c .entry:first-child h3{font-size:28px}.layout-c .entry:first-child .thumb{aspect-ratio:16/10}.bottom{margin-top:65px}.bottom h2{font-size:26px}footer{flex-direction:column;margin-top:45px;gap:8px}.article-hero{padding-top:30px}.article section h2{font-size:24px}.related-list{grid-template-columns:1fr}.option{grid-template-columns:75px minmax(0,1fr);gap:18px}.option>a{grid-column:2;justify-self:start}.option h2{font-size:24px}.mock{padding:6px}.hub{padding-top:40px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.thumb img{transition:none}}.logo img{mix-blend-mode:multiply}
+@media(max-width:760px){.hero h1{font-size:clamp(28px,7.4vw,36px)}.hero{padding-inline:20px}}
+@media(max-width:380px){.layout-b .entry{grid-template-columns:1fr;gap:18px}.layout-b .thumb{aspect-ratio:16/9}.layout-b .meta{display:flex}.layout-b .entry h3{font-size:23px}.layout-b .author{font-size:13px}}
+
+.search-field{display:flex;align-items:center;gap:16px;max-width:920px;margin:0 auto 20px}.search-field label{white-space:nowrap;font-size:14px}.search-field input{min-width:0;width:100%;background:#fbf8f3;border:1px solid #c8bdad;border-radius:0;padding:13px 16px;font:inherit;color:inherit}.editorial-note{max-width:920px;margin:45px auto 0;border-top:1px solid #d8d0c5;padding-top:28px;color:#5f6d77}.editorial-note h2{font-size:24px;color:#11273c}.breadcrumb{max-width:1120px;margin:20px auto 0;padding:0 26px;font-size:14px;color:#5f6d77}.article .back-list{display:inline-block;padding:12px 0}.article section{scroll-margin-top:30px}.preview-note{font-size:14px}.article .meta{font-size:14px}.author{font-size:14px}@media(max-width:760px){.header .site-nav{gap:10px 18px}.search-field{display:block}.search-field label{display:block;margin-bottom:8px}.hero{padding-top:36px}.article h1{font-size:clamp(27px,7vw,34px)}}
+.layout-b .listing .entry{display:block;padding:32px 0;border-bottom:1px solid #d8d0c5}.layout-b .listing{max-width:880px}.layout-b .listing .meta{justify-content:flex-start;gap:16px 28px;flex-wrap:wrap;font-size:14px}.layout-b .listing h3{font-size:clamp(23px,2.4vw,29px);margin:14px 0 16px}.layout-b .listing .author{font-size:15px;color:#52616b}.layout-b .listing .intro,.layout-b .listing .read{display:none}.related-list .entry{border-top:1px solid #d8d0c5;padding-top:18px}.related-list .intro{display:none}@media(max-width:760px){.layout-b .listing .meta{display:flex;align-items:baseline}.layout-b .listing .entry{padding:26px 0}.layout-b .listing h3{line-height:1.8}.layout-b .listing .author{font-size:14px}}
+
+.article{max-width:780px}.article p,.article li{line-height:2.15}.article p{margin:22px 0}.article li{margin:12px 0}.article h2{margin-bottom:25px}.article .meta{font-size:14px}.listing .entry{padding-block:36px!important}.category{font-size:15px}.article ul,.article ol{padding-left:1.6em}@media(max-width:760px){.wrap{padding-inline:24px}.article{padding-inline:24px}.article h1{font-size:29px;line-height:1.75;margin-block:24px}.article section{margin-block:54px}.article p,.article li{font-size:17px;line-height:2.2}.article h2{font-size:24px;line-height:1.85}.byline{margin-block:28px;padding-block:22px}.layout-b .listing h3{font-size:24px;line-height:1.9}.filters{gap:12px 10px}.filters button{padding:10px 16px}.header .site-nav{gap:14px 22px}.hero p{line-height:2.1}.listing .entry .meta{gap:10px 22px}}
+ .listing [hidden],.empty[hidden]{display:none!important}
+ .listing .entry .entry-title{font-size:clamp(21px,3vw,29px);line-height:1.7;margin:10px 0 12px}
+ .listing .entry-title a{text-decoration:none}
+ .listing .entry-title a:hover{text-decoration:underline}
+ .listing .entry .entry-summary{font-size:16px;line-height:1.9;color:#445666;margin:0 0 12px}
+ .article .study-example{border-block:1px solid #bdcfc9;background:#edf4f0;margin:32px 0 0;padding:clamp(16px,4vw,32px);color:#183846;scroll-margin-top:30px}
+ .article .study-example .note-label{font-size:13px;margin:0 0 8px;letter-spacing:.1em;color:#286350}
+ .article .study-example h3{font-size:clamp(19px,3.5vw,24px);line-height:1.65;margin:0}
+ .article .study-example p{font-size:16px;margin:14px 0 0;line-height:1.95;overflow-wrap:anywhere}
+ .study-example svg{width:100%;max-width:540px;display:block;margin:18px auto 0}
+ 
+.topic-index{max-width:920px;margin:0 auto 26px;color:#152c3c;border-bottom:1px solid #968e80;font:500 17px/1.65 "Shippori Mincho",serif;letter-spacing:.055em}
+.topic-index summary{display:flex;align-items:center;gap:14px;min-height:61px;padding:12px 2px;list-style:none;cursor:pointer}
+.topic-index summary::-webkit-details-marker{display:none}
+.topic-index summary:after{content:"";width:16px;height:16px;margin-left:auto;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+.topic-index[open] summary:after{background-size:100% 1px,1px 0}
+.topic-current:not(:empty){border-left:1px solid #b5ac9b;padding-left:14px;line-height:1.2}
+.topic-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 32px;padding:0 2px 14px}
+.topic-index button{appearance:none;position:relative;border:0;border-radius:0;border-top:1px solid #d5cdc0;background:none;text-align:left;padding:13px 0;min-height:50px;font:inherit;font-size:16px;letter-spacing:.04em;cursor:pointer}
+.topic-index button[data-filter="all"]{grid-column:1/-1}
+.topic-index button[data-filter="all"][aria-pressed=true]{display:none}
+.topic-index button[aria-pressed=true]{color:#715a38;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.topic-index :is(button,summary):focus-visible{outline:1px solid #79694e;outline-offset:2px}
+@media(hover:hover){.topic-index :is(button,summary):hover{color:#725a36}}
+@media(max-width:880px){.topic-options{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}}
+@media(max-width:760px){
+ .topic-index{margin-bottom:19px;font-size:16px}
+ .topic-index summary{min-height:56px;gap:10px;padding-inline:0}
+ .topic-current:not(:empty){padding-left:10px}
+ .topic-options{column-gap:16px;padding:0 0 10px}
+ .topic-index button{font-size:clamp(14px,4vw,16px);letter-spacing:.015em;min-height:48px;padding:10px 0}
+}
+@media(max-width:370px){.topic-index{font-size:15px;letter-spacing:.02em}}
+
+.entry-title a,#columns article h3 a{display:block}
+.layout-b #results-status{max-width:920px;margin-inline:auto}
+.layout-b .hero{padding-block:42px 28px}
+.layout-b .hero h1{margin:18px 0}
+.article .column-table{overflow-x:auto;margin:26px 0;max-width:100%;border-block:1px solid #7d827d}
+.column-table table{width:100%;border-collapse:collapse;font:400 15px/1.85 "Zen Kaku Gothic New",sans-serif;table-layout:fixed}
+.column-table th,.column-table td{padding:14px 11px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.column-table th{font-weight:500;background:#eae4da}
+.column-table td{border-top:1px solid #d8d0c5}
+.article section>p a,.article .next-read a{line-height:2.2;text-underline-offset:4px;text-decoration-color:#8a8479;overflow-wrap:anywhere}
+.article h1,.article h2,.entry-title{line-break:strict;text-wrap:pretty}
+.article .next-read{padding-block:20px;border-block:1px solid #c9c1b5}
+.article .next-read p{margin:4px 0 10px}
+.layout-b .listing .entry{display:block;border-bottom:1px solid #d8d0c5}
+.layout-b .listing .entry[hidden]{display:none}
+.layout-b .listing .entry-title a:hover{text-decoration:underline}
+.layout-b .entry .meta{display:flex;gap:16px;flex-wrap:wrap}
+.layout-b .hero p{max-width:650px;margin-inline:auto}
+.article .related-stories .entry{border-top:1px solid #c9c1b5;padding:20px 0;display:block}
+.article .related-stories .entry h3{font:500 21px/1.8 "Shippori Mincho",serif;margin:7px 0}
+.article .related-stories .entry p{margin:0;font-size:14px}
+@media(max-width:760px){
+ .layout-b .hero{padding-block:26px 20px}
+ .layout-b .hero h1{margin:10px 0 0;font-size:clamp(23px,6.6vw,30px)}
+ .layout-b .search-field{margin-bottom:6px}
+ .layout-b .search-field input{padding:9px 12px}
+ .layout-b #results-status{margin-bottom:0}
+ .layout-b .listing .entry .author{margin-bottom:0}
+ .layout-b .hero p,.layout-b .entry-summary{display:none}
+ .layout-b .listing .entry{padding-block:22px!important}
+ .layout-b .listing .entry .entry-title{font-size:20px;line-height:1.65}
+ .layout-b .entry .meta,.layout-b .entry .category{font-size:13px}
+ .article .column-table table{font-size:14px;line-height:1.75}
+ .column-table td,.column-table th{padding:10px 6px}
+ .column-table .four-cols{min-width:340px}
+ .column-table .four-cols th:first-child{width:35%}
+ .article .toc{padding:18px 16px}
+ .article .toc a{text-underline-offset:3px}
+ .article .article-hero h1{font-size:clamp(23px,6.6vw,30px);line-height:1.65}
+ .article section h2{font-size:22px;line-height:1.65}
+ .article .byline p{margin:0;font-size:14px}
+}
+
+.guide .article-path{display:flex;align-items:center;gap:12px;font-size:14px;color:#465963}
+.guide .article-path span{color:#84715a}
+.guide .article-hero .eyebrow{margin:34px 0 10px;color:#69583d;font:500 15px/1.7 "Shippori Mincho",serif;letter-spacing:.1em}
+.guide .article-hero h1{margin-top:10px;line-height:1.55;font-size:clamp(26px,3.25vw,42px);letter-spacing:.015em}
+.guide .article-hero .meta{padding:14px 0 20px;margin:0 0 28px;border-bottom:1px solid #c7beaf;color:#475964}
+.guide p{line-break:strict;overflow-wrap:anywhere}
+.guide .guide-example{border-inline-start:2px solid #9b8969;padding:4px 0 4px 20px;margin:26px 0;font-weight:500;color:#183b43}
+.guide .guide-example[lang=en]{font:500 1.22em/1.8 Georgia,serif}
+.guide .guide-formula{font-size:clamp(15px,3.5vw,19px);letter-spacing:0;font-variant-numeric:tabular-nums}
+.guide .source-note{border-top:1px solid #c7beaf;padding-top:23px;margin:36px 0 14px}
+.guide .source-link,.guide .source-note{color:#475964;font:400 15px/1.9 "Zen Kaku Gothic New",sans-serif}
+.guide .source-link{margin:12px 0}
+.guide .source-link a,.guide .further-reading a{color:#184e4b;text-decoration-thickness:1px}
+.guide-table table{font-size:16px}
+.guide-table th[scope=row]{background:none;border-block-start:1px solid #d8d0c5}
+.guide-table th:first-child{width:24%}
+.guide-table th:first-child:nth-last-child(2){width:37%}
+.guide h2[id]{scroll-margin-top:24px}
+.article.guide .article-hero h1,.article.guide section h2{word-break:auto-phrase;text-wrap:balance}
+@media(max-width:640px){
+ .article.guide{padding-inline:clamp(18px,5.5vw,25px)}
+ .guide .article-hero .meta{font-size:14px;gap:5px 16px;padding:0 0 18px}
+ .guide .article-hero .eyebrow{margin-top:23px}
+ .guide .article-hero h1{margin-block:10px 18px}
+ .article.guide .guide-table{overflow:visible}
+ .guide-table table,.guide-table tbody,.guide-table tr,.guide-table th,.guide-table td{display:block}
+ .guide-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .guide-table tbody tr{padding-block-end:13px}
+ .guide-table tbody tr+tr{border-top:1px solid #c7beaf}
+ .guide-table tbody tr th[scope=row]{width:auto;background:#eae4da;font:600 17px/1.75 "Shippori Mincho",serif;padding:11px 12px;border:0}
+ .guide-table tbody tr td{padding:10px 12px 5px;border:0;font-size:16px;line-height:1.85}
+ .guide-table td::before{content:attr(data-heading);display:block;font-weight:500;font-size:14px;color:#655438;line-height:1.7;margin-bottom:4px}
+ .guide .guide-example{padding-inline-start:14px}
+}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"数学重要問題集はいつから始める？ 理系のＡ問題で確かめる開始の目安","description":"数学重要問題集は高２の冬から使える？ 数研出版の2027年版理系を例に、Ａ問題で止まったときの戻り方と、解き直しを含む１週間の使い方を紹介します。","datePublished":"2026-12-22","author":{"@type":"EducationalOrganization","@id":"https://medistudy.jp/#organization","name":"Medistudy","url":"https://medistudy.jp/"},"publisher":{"@type":"EducationalOrganization","@id":"https://medistudy.jp/#organization","name":"Medistudy","url":"https://medistudy.jp/"},"@id":"https://medistudy.jp/math-juyo-when-to-start.html#article","url":"https://medistudy.jp/math-juyo-when-to-start.html","isPartOf":{"@id":"https://medistudy.jp/blog.html#blog"},"articleSection":"おすすめ参考書","mainEntityOfPage":"https://medistudy.jp/math-juyo-when-to-start.html","inLanguage":"ja","citation":[{"@type":"CreativeWork","name":"数研出版『2027 実戦 数学重要問題集 数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ（理系）』商品ページ","url":"https://www.chart.co.jp/goods/item/sugaku/79183.php"}]},{"@type":"BreadcrumbList","@id":"https://medistudy.jp/math-juyo-when-to-start.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://medistudy.jp/"},{"@type":"ListItem","position":2,"name":"学習コラム","item":"https://medistudy.jp/blog.html"},{"@type":"ListItem","position":3,"name":"数学重要問題集はいつから始める？ 理系のＡ問題で確かめる開始の目安","item":"https://medistudy.jp/math-juyo-when-to-start.html"}]}]}</script></head><body class=""><a class="back-list" style="position:absolute;left:-9999px" href="#main">本文へ移動</a><header class="header"><a class="logo" href="/" aria-label="Medistudy トップページ"><img src="assets/brand/medistudy-logo.png" alt="Medistudy" width="620" height="137"></a><nav class="site-nav" aria-label="サイトメニュー"><a href="/">TOP</a><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav></header><main id="main"><article class="article guide"><div class="article-hero">
+<nav class="article-path" aria-label="パンくず"><a href="/">トップ</a><span aria-hidden="true">／</span><a href="blog.html">学習コラム</a></nav>
+<p class="eyebrow">おすすめ参考書</p><h1>数学重要問題集はいつから始める？ 理系のＡ問題で確かめる開始の目安</h1>
+<div class="meta"><time datetime="2026-12-22">公開日 2026.12.22</time><span>執筆：Medistudy</span></div>
+<p>『実戦 数学重要問題集』を始める目安は、習った単元の典型問題を、解説を閉じて自分で解けるようになった頃です。高２の冬でも、そこまで進んだ単元ならＡ問題を試せます。数学Ⅲを習い終えるまで、全分野を待つ必要はありません。</p><p>逆に、高３の春になっても、例題のすぐ下にある練習問題しか解けない単元があれば、まずそこで使う公式や考え方を確かめましょう。</p></div><nav class="toc" aria-label="この記事の内容"><strong>この記事の内容</strong><a href="#section-1">300題のうち、どこから手をつける？</a><a href="#section-2">１問目に時間がかかったら、教材を戻すべき？</a><a href="#section-3">ボールが５回、床に当たる。何回分を足す？</a><a href="#section-4">１週間だけ試すなら、新しい問題は２問から</a></nav><section aria-labelledby="section-1"><h2 id="section-1">300題のうち、どこから手をつける？</h2><p>ここで扱うのは数研出版の『2027 実戦 数学重要問題集 数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ（理系）』です。全300題のうち、「必解」の印が付いた問題は173題。Ａ・Ｂ・Ｃは問題の難易度を示しています。</p><div class="column-table guide-table"><table role="table" aria-labelledby="section-1"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">出版社の区分</th><th role="columnheader" scope="col">難易度の目安</th><th role="columnheader" scope="col">初めて使うときの選び方の例</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Ａ問題</th><td role="cell" data-heading="難易度の目安">入試の基本～標準</td><td role="cell" data-heading="初めて使うときの選び方の例">学校で習い、例題を自力で解ける単元から１問。</td></tr><tr role="row"><th role="rowheader" scope="row">Ｂ問題</th><td role="cell" data-heading="難易度の目安">標準～やや難しい</td><td role="cell" data-heading="初めて使うときの選び方の例">Ａ問題で方針を立てられた単元で、条件が複雑になっても対応できるか試す。</td></tr><tr role="row"><th role="rowheader" scope="row">Ｃ問題</th><td role="cell" data-heading="難易度の目安">難度が高い</td><td role="cell" data-heading="初めて使うときの選び方の例">志望校の過去問で必要だと感じたテーマに絞る。</td></tr></tbody></table></div><p>「必解が173題なら、毎日３題ずつ進めば２か月くらい」。そう計算したくなりますが、この予定には、解けなかった日の続きが入っていません。</p></section><section aria-labelledby="section-2"><h2 id="section-2">１問目に時間がかかったら、教材を戻すべき？</h2><p>たとえば、数列の問題に30分かかり、最後まで解けなかったとします。次の二人では、同じ30分でも練習したいことが違います。</p><p class="guide-example">自作例Ａ　等比数列の和の公式が出てこない。初項と公比を教えてもらっても、第ｎ項までの和を式で表せなかった。</p><p class="guide-example">自作例Ｂ　等比数列だと気づいた後は解けた。最初にどの数量に注目すればよいか、問題文から読み取れなかった。</p><p>Ａなら教科書の例題に一度戻る価値があります。Ｂなら、まさにその「気づくまで」を練習するために、重要問題集を使えます。</p></section><section aria-labelledby="section-3"><h2 id="section-3">ボールが５回、床に当たる。何回分を足す？</h2><p>次の自作例で、Ｂの人がどこを練習すればよいか考えてみましょう。</p><p class="guide-example">自作例　高さ８ｍからボールを落とします。床に当たるたび、直前に落ちた高さの半分まで弾みます。５回目に床に当たるまでに、上下に進む距離の合計は何ｍでしょう。</p><p>まず、半分になるのは何でしょう。進んだ距離の合計でしょうか。１回ごとに弾む高さでしょうか。</p><p>弾む高さは、４、２、１、0.5ｍ。５回目に床に当たるまでに、ボールは４回弾んで戻ります。最初の８ｍは下りだけ。その後は、上りと下りで同じ距離を２回ずつ進みます。</p><p class="guide-formula">８＋２×（４＋２＋１＋0.5）＝23ｍ</p><p>８＋４＋２＋１＋0.5＝15.5ｍとした人は、高さの規則に気づいています。足りないのは片道分です。次の練習では、公式を覚え直すより、図に上りと下りの矢印を描いて「何を何回足すか」を確かめましょう。</p><p>式を立てられたら、次は「ｎ回目に床に当たるまで」に変えてみてください。初項４、公比1/2の等比数列を何項まで足しますか。答えはｎ−１項です。ここまで自分で説明できれば、条件が変わる問題にも挑戦できます。</p></section><section aria-labelledby="section-4"><h2 id="section-4">１週間だけ試すなら、新しい問題は２問から</h2><p>次は学校の課題と並行して使う場合の一例です。初めの週は、解き直しまで含めて何問なら続くかを調べます。</p><div class="column-table guide-table"><table role="table" aria-labelledby="section-4"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">いつ</th><th role="columnheader" scope="col">すること</th><th role="columnheader" scope="col">確かめること</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">月曜の自習</th><td role="cell" data-heading="すること">既習単元のＡ問題を１問解く。</td><td role="cell" data-heading="確かめること">自力で書けた最後の行はどこか。</td></tr><tr role="row"><th role="rowheader" scope="row">水曜の自習</th><td role="cell" data-heading="すること">月曜の問題を白紙から解く。</td><td role="cell" data-heading="確かめること">解説の「指針」がなくても、着目した条件を言えるか。</td></tr><tr role="row"><th role="rowheader" scope="row">土曜の自習</th><td role="cell" data-heading="すること">同じ考え方を使う別のＡ問題を１問解く。</td><td role="cell" data-heading="確かめること">問題文が変わっても、求める量を取り違えなかったか。</td></tr></tbody></table></div><p>土曜に手が止まったら、どの条件が変わったのでしょう。２問を並べ、同じ考え方が使えると分かる言葉に線を引きます。そこが分かれば、翌週は似た問題をもう１問。公式自体があやふやなら、その単元だけ教科書へ戻りましょう。</p><p>自分で解き直すとき、どこまで答えを隠すか迷ったら、こちらも参考になります。</p><p class="further-reading"><a href="how-to-study-on-your-own.html">自学自習はなぜ大切？ 試験で習ったことを引き出すために</a></p><p class="source-note">出典　2026年12月22日確認。開始時期と週間計画は執筆者の提案です。</p><p class="source-link"><a href="https://www.chart.co.jp/goods/item/sugaku/79183.php">数研出版『2027 実戦 数学重要問題集 数学Ⅰ・Ⅱ・Ⅲ・Ａ・Ｂ・Ｃ（理系）』商品ページ</a></p></section><section class="related-stories"><h2>あわせて読みたい</h2><article class="entry" data-category="おすすめ参考書"><div class="entry-copy"><div class="meta"><span class="category">おすすめ参考書</span><time datetime="2026-12-22">公開 2026.12.22</time></div><h3 class="entry-title"><a href="blue-chart-how-far.html">青チャートはどこまでやればいい？ 志望校別に決める例題と演習の使い分け</a></h3><p class="author">執筆：Medistudy</p></div></article><article class="entry" data-category="おすすめ参考書"><div class="entry-copy"><div class="meta"><span class="category">おすすめ参考書</span><time datetime="2026-12-10">公開 2026.12.10</time></div><h3 class="entry-title"><a href="high-level-math-complete-guide.html">『ハイレベル数学の完全攻略』の使い方｜難関大学・医学部を目指す人へ</a></h3><p class="author">執筆：村松先生</p></div></article></section><a class="back-list" href="blog.html">学習コラム一覧に戻る</a></article></main><footer><span>勉強を日常に。Medistudy</span><a href="blog.html">学習コラム一覧</a><a class="ms-privacy-link" href="privacy.html">プライバシーポリシー</a><span>© Medistudy</span></footer><aside id="ms-analytics" class="ms-prompt" aria-label="アクセス解析の設定" hidden>サイトの改善のため、Google アナリティクスでCookieを使ったアクセス解析を行ってもよろしいですか？ <a href="privacy.html#analytics">詳細・設定</a><div class="ms-choices"><button type="button" value="no">許可しない</button><button type="button" value="yes">許可する</button></div><div class="ms-error" role="alert" hidden>ブラウザに設定を保存できませんでした。計測は停止中です。</div></aside><script>(()=>{
+ const list=document.querySelector('.listing');
+ if(!list)return;
+ const buttons=[...document.querySelectorAll('[data-filter]')];
+ const menu=document.querySelector('.topic-index');
+ const summary=menu.querySelector('summary');
+ const title=menu.querySelector('.topic-label');
+ const current=menu.querySelector('.topic-current');
+ const search=document.querySelector('#article-search');
+ const cards=[...list.querySelectorAll('[data-category]')];
+ const normalize=s=>s.normalize('NFKC').toLocaleLowerCase('ja');
+ let category='all';
+ function update(){
+   const words=normalize(search?.value||'').trim().split(/\s+/);
+   let count=0;
+   for(const card of cards){
+     const haystack=normalize(card.textContent);
+     card.hidden=(category!=='all'&&card.dataset.category!==category)||!words.every(word=>haystack.includes(word));
+     if(!card.hidden)count++;
+   }
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+   title.textContent=category==='all'?'カテゴリーから探す':'カテゴリー';
+   current.textContent=category==='all'?'':category;
+   const status=document.querySelector('#results-status');
+   if(status)status.textContent=count+'件の記事';
+   const empty=document.querySelector('#empty-category');
+   if(empty)empty.hidden=count!==0;
+ }
+ function closeMenu(){
+   menu.open=false;
+   summary.focus({preventScroll:true});
+   if(summary.getBoundingClientRect().top<0)summary.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+   category=b.dataset.filter;
+   update();
+   closeMenu();
+ }));
+ menu.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&menu.open){e.preventDefault();closeMenu()}
+ });
+ search?.addEventListener('input',update);
+ update();
+})();
+</script></body></html>
