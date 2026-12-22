@@ -1,0 +1,200 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script data-ms-ga4>(function initialiseAnalytics(id) {
+  if (location.origin !== 'https://medistudy.jp') return;
+  const key = 'medistudy.analytics.v1';
+  const disabled = 'ga-disable-' + id;
+  let active = false;
+
+  function readChoice() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function start() {
+    if (active) return;
+    active = true;
+    window.dataLayer = window.dataLayer || [];
+    const gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    let referrer = '';
+    if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (/^https?:$/.test(ref.protocol)) {
+          referrer = ref.origin + (ref.origin === location.origin ? ref.pathname : '/');
+        }
+      } catch { /* Do not fall back to the full referrer. */ }
+    }
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: referrer
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.referrerPolicy = 'origin';
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(tag);
+  }
+  function stop() {
+    window[disabled] = true;
+    for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+      for (const scope of ['', '; Domain=medistudy.jp']) {
+        try { document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax' + scope; } catch {}
+      }
+    }
+    // Remove the loaded library and its event listeners after a change of mind.
+    if (active) location.reload();
+  }
+  function show(choice) {
+    const panel = document.getElementById('ms-analytics');
+    if (!panel) return;
+    const status = panel.querySelector('[role="status"]');
+    const known = choice === 'yes' || choice === 'no';
+    panel.hidden = !status && known;
+    if (status) {
+      status.textContent = !known ? '未選択のため、計測は停止中です。' :
+        choice === 'yes' ? 'このブラウザでは計測を許可しています。' : 'このブラウザでは計測を停止しています。';
+      panel.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.value === choice)));
+    }
+  }
+  function sync() {
+    const choice = readChoice();
+    show(choice);
+    if (choice === 'yes') start();
+    else if (active || choice === 'no') stop();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.getElementById('ms-analytics');
+    if (!panel) return;
+    panel.addEventListener('click', event => {
+      const choice = event.target.closest('button')?.value;
+      if (choice !== 'yes' && choice !== 'no') return;
+      try {
+        localStorage.setItem(key, choice);
+        panel.querySelector('.ms-error').hidden = true;
+      } catch {
+        panel.querySelector('.ms-error').hidden = false;
+        if (active) stop();
+        return;
+      }
+      sync();
+    });
+    sync();
+  }, { once: true });
+  window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  if (readChoice() === 'yes') start();
+})('G-TR0Y3LV9BG');</script><style>
+#ms-analytics[hidden],#ms-analytics [hidden]{display:none!important}
+#ms-analytics{font:400 14px/1.75 'Zen Kaku Gothic New',sans-serif;color:#11273c;letter-spacing:.02em;text-align:left;overflow-wrap:anywhere}
+body:has(#ms-analytics.ms-prompt:not([hidden])){padding-bottom:min(204px,70vh)}
+#ms-analytics.ms-prompt{position:fixed;z-index:39;right:clamp(12px,2.4vw,36px);bottom:max(12px,env(safe-area-inset-bottom));width:min(410px,100% - 24px);max-height:65vh;overflow:auto;background:#fffdf9;border:1px solid #d8d0c5;padding:16px 20px;box-shadow:0 5px 22px #11273c0d}
+#ms-analytics a,.ms-privacy-link{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+#ms-analytics .ms-choices{display:flex;gap:12px;margin-top:12px;max-width:410px}
+#ms-analytics button{cursor:pointer;flex:1;min-height:44px;padding:5px 4px;border-radius:24px;border:1px solid #52636c;background:transparent;font:500 15px/1.6 'Shippori Mincho',serif;color:#11273c}
+#ms-analytics button:is(:hover,[aria-pressed=true]){background:#11273c;color:white}
+#ms-analytics :focus-visible{outline:2px solid #15665f;outline-offset:3px}
+footer a.ms-privacy-link{font:400 14px/1.8 'Zen Kaku Gothic New',sans-serif;color:#455865;display:inline-flex;align-items:center;min-height:40px;align-self:center}
+footer:not(.footer) a.ms-privacy-link{align-self:flex-start;min-height:24px}
+@media(max-width:620px){#ms-analytics.ms-prompt{right:12px;padding:13px 16px}footer:not(.footer) a.ms-privacy-link{min-height:40px}}
+</style><title>プライバシーポリシー｜Medistudy（メディスタディ）</title><meta name="description" content="Medistudy公式サイトの個人情報の取り扱い、無料体験・学習相談での利用目的、アクセス解析の設定方法とお問い合わせ先をご案内します。"><meta name="theme-color" content="#f3ede3"><link rel="stylesheet" href="assets/css/home-note.css"><script src="assets/js/home-note.js" defer></script><link rel="icon" type="image/png" sizes="96x96" href="assets/brand/icon-96.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/brand/icon-180.png"><link rel="canonical" href="https://medistudy.jp/privacy.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="Medistudy"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="プライバシーポリシー｜Medistudy（メディスタディ）"><meta property="og:description" content="Medistudy公式サイトの個人情報の取り扱い、無料体験・学習相談での利用目的、アクセス解析の設定方法とお問い合わせ先をご案内します。"><meta property="og:url" content="https://medistudy.jp/privacy.html"><meta property="og:image" content="https://medistudy.jp/assets/photos/schools-interior-1280.webp"><meta property="og:image:type" content="image/webp"><meta property="og:image:alt" content="Medistudyの学習空間"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="プライバシーポリシー｜Medistudy（メディスタディ）"><meta name="twitter:description" content="Medistudy公式サイトの個人情報の取り扱い、無料体験・学習相談での利用目的、アクセス解析の設定方法とお問い合わせ先をご案内します。"><meta name="twitter:image" content="https://medistudy.jp/assets/photos/schools-interior-1280.webp"><meta name="twitter:image:alt" content="Medistudyの学習空間"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://medistudy.jp/#organization","name":"Medistudy","alternateName":"メディスタディ","url":"https://medistudy.jp/","logo":{"@type":"ImageObject","url":"https://medistudy.jp/assets/brand/medistudy-logo.png","width":620,"height":137},"description":"広島市の宝町校・西広島校を拠点に、広島大学医学部医学科の講師が学習管理と1対1個別指導で毎日の学習を支える塾。"},{"@type":"WebSite","@id":"https://medistudy.jp/#website","url":"https://medistudy.jp/","name":"Medistudy","alternateName":"メディスタディ","inLanguage":"ja","publisher":{"@id":"https://medistudy.jp/#organization"}},{"@type":"WebPage","@id":"https://medistudy.jp/privacy.html#webpage","url":"https://medistudy.jp/privacy.html","name":"プライバシーポリシー｜Medistudy（メディスタディ）","description":"Medistudy公式サイトの個人情報の取り扱い、無料体験・学習相談での利用目的、アクセス解析の設定方法とお問い合わせ先をご案内します。","inLanguage":"ja","isPartOf":{"@id":"https://medistudy.jp/#website"},"about":{"@id":"https://medistudy.jp/#organization"},"breadcrumb":{"@id":"https://medistudy.jp/privacy.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://medistudy.jp/privacy.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"TOP","item":"https://medistudy.jp/"},{"@type":"ListItem","position":2,"name":"プライバシーポリシー","item":"https://medistudy.jp/privacy.html"}]}]}</script><link rel="stylesheet" href="assets/css/home-gallery.css"><style>
+.gallery-privacy .policy{width:min(100% - 44px,760px);margin:0 auto;padding:clamp(54px,8vw,104px) 0 clamp(70px,9vw,120px);line-height:2.05;color:#32485a;overflow-wrap:anywhere}
+.policy .policy-heading{text-align:center;margin-bottom:clamp(32px,6vw,62px)}
+.policy .policy-heading small{font:500 12px/2 var(--sans);color:#665b4a;letter-spacing:.2em}
+.gallery-privacy .policy h1{margin:12px 0 18px;color:var(--ink);font-size:clamp(20px,5.25vw,46px);letter-spacing:.03em;line-height:1.55}
+.policy time{font-size:14px;color:#596671}
+.policy p+p{margin-top:16px}
+.policy section{border-top:1px solid var(--line);padding-top:clamp(28px,4vw,44px);margin-top:clamp(36px,5vw,56px)}
+.gallery-privacy .policy h2{font-size:clamp(22px,3vw,29px);letter-spacing:.025em;line-height:1.65;margin:0 0 18px;color:var(--ink)}
+.policy a{color:#145650;text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+.policy .policy-access{margin-top:24px}
+.policy #ms-analytics{margin:24px 0 0;padding:22px 0;border-block:1px solid var(--line)}
+.policy #ms-analytics [role=status]{font-size:16px}
+.policy .policy-end{display:inline-block;margin-top:48px}
+</style><style>
+ 
+body.gallery-home{--rule:rgba(69,65,53,.25);--bronze:#806b48}
+.visit-intro{display:none}
+body.gallery-home a.contact,
+body.gallery-home .visit-pair a,
+body.gallery-home .visit-campus,
+body.gallery-home .visit-chat{
+ display:inline-flex;justify-content:space-between;align-items:center;gap:24px;
+ margin:0;padding:13px 0;min-height:50px;width:auto;max-width:100%;background:none;border:0;border-radius:0;
+ border-bottom:1px solid currentColor;box-shadow:none;color:var(--ink);text-decoration:none;
+ font:400 16px/1.8 var(--font);letter-spacing:.055em;transition:color .24s ease
+}
+body.gallery-home :is(a.contact,.visit-pair a,.visit-chat,.visit-campus):after,
+.plan-invite a:after{
+ content:"";display:inline-block;width:29px;height:9px;flex:none;
+ background:currentColor;clip-path:polygon(0 80%,93% 80%,72% 11%,76% 11%,100% 92%,0 92%);
+ transition:transform .3s var(--ease)
+}
+body.gallery-home a.contact svg{display:none}
+body.gallery-home .header a.header-contact{gap:16px;padding:6px 0 8px;min-height:44px;font-size:15px}
+body.gallery-home .header a.header-contact:after{width:23px}
+body.gallery-home .visit-pair{display:flex;justify-content:center;gap:clamp(36px,5vw,80px);width:min(100%,660px);margin:36px auto 0}
+body.gallery-home .visit-pair a{flex:1;max-width:260px;font-size:18px;padding:16px 0;min-height:58px}
+body.gallery-home .course-right a.contact,body.gallery-home .course-right .visit-campus{display:flex;width:min(100%,292px);margin-top:22px;gap:10px;font-size:16px}
+body.gallery-home .course-right .visit-campus{margin-top:2px;font-size:15px;border-color:var(--rule)}
+body.gallery-home .mobile-nav a.contact,body.gallery-home .mobile-nav a.visit-chat{display:flex;justify-content:space-between;width:100%;min-height:56px;padding:10px 0;border-bottom:1px solid var(--rule)}
+body.gallery-home .mobile-nav a.contact>span{margin:0}
+body.gallery-home :is(.contact,.visit-pair a,.visit-campus,.visit-chat):focus-visible{outline:2px solid var(--bronze);outline-offset:4px}
+@media(hover:hover){
+ body.gallery-home :is(a.contact,.visit-pair a,.visit-campus,.visit-chat):hover{transform:none;color:var(--bronze);background:none}
+ body.gallery-home :is(a.contact,.visit-pair a,.visit-campus,.visit-chat):hover:after,.plan-invite a:hover:after{transform:translateX(4px)}
+}
+@media(max-width:900px){
+ body.gallery-home .header a.header-contact{display:none}
+ body.gallery-home .header{grid-template-columns:minmax(0,1fr) 48px}
+ body.gallery-home .header .menu-button{grid-column:2}
+}
+@media(max-width:600px){
+ body.gallery-home .visit-pair{display:block;max-width:340px;margin-top:27px}
+ body.gallery-home .visit-pair a{display:flex;max-width:none;min-height:66px;padding:15px 0;font-size:17px;border-color:var(--rule)}
+ body.gallery-home .visit-pair a:first-child{border-top:1px solid var(--rule)}
+ body.gallery-home .course-right a.contact,body.gallery-home .course-right .visit-campus{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){body.gallery-home :is(a.contact,.visit-pair a,.visit-chat,.visit-campus):after,.plan-invite a:after{transition:none}}
+
+ @media(max-width:760px){
+ 
+ }
+ 
+ </style><link rel="stylesheet" href="assets/css/site-editorial.css"><style>main p.ms-reading{max-width:46em;margin:1.6em auto 0;padding:1.2em 0;border-top:1px solid #d8d0c5;font-size:clamp(15px,1.45vw,17px);line-height:2;color:#344950;overflow-wrap:anywhere}main p.ms-reading a{text-underline-offset:.24em;text-decoration:underline;color:#145650}main .school-detail-copy p.ms-reading{font-size:15px;margin:1.2em 0 0;padding-bottom:0}</style></head><body class="gallery-home gallery-privacy" data-menu-breakpoint="901"><a class="skip-link" href="#main">本文へ移動</a><header class="header"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>メディスタディ</span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" hidden>MENU<span class="menu-lines" aria-hidden="true"></span></button><a class="contact header-contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a></header><nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション" hidden><a href="features.html"><small>01</small>特徴<span aria-hidden="true">↗</span></a><a href="teachers.html"><small>02</small>講師陣<span aria-hidden="true">↗</span></a><a href="pricing.html"><small>03</small>料金・コース<span aria-hidden="true">↗</span></a><a href="schools.html"><small>04</small>校舎紹介<span aria-hidden="true">↗</span></a><a href="junior.html"><small>05</small>Medistudy Junior<span aria-hidden="true">↗</span></a><a href="tutor.html"><small>06</small>家庭教師<span aria-hidden="true">↗</span></a><a href="blog.html"><small>07</small>学習コラム<span aria-hidden="true">↗</span></a><a class="contact" href="https://docs.google.com/forms/d/e/1FAIpQLScotiz2pQjCCJpmsofTrDnMLwzBzKfEf2l0Te4s4iFGmZm6cg/viewform?usp=header"><span>無料体験・学習相談</span><svg viewBox="0 0 38 16" width="38" height="16" fill="none" aria-hidden="true"><path d="M1 8h34m-7-6 7 6-7 6" stroke="currentColor" stroke-width="1"/></svg></a><a class="visit-chat" href="https://lin.ee/v0ducY4">公式LINEで相談する</a></nav><main id="main" tabindex="-1"><article class="policy">
+    <div class="policy-heading"><small lang="en">PRIVACY POLICY</small>
+      <h1>プライバシーポリシー</h1>
+      <time datetime="2026-12-22">制定日　2026年12月22日</time>
+    </div>
+    <p>Medistudy（メディスタディ）は、生徒の皆さまと保護者の方が安心してご利用いただけるよう、公式サイトで取り扱う情報とその利用目的を以下のとおりお知らせします。</p>
+    <p class="policy-access"><a href="#analytics">アクセス解析の設定を確認・変更する</a></p>
+    <section><h2>お申し込み・ご相談の際の情報</h2>
+      <p>無料体験や学習相談のお申し込み、お問い合わせの際にお知らせいただいた氏名、連絡先、学年、学習状況、ご相談内容などは、日程の調整、ご連絡、相談への回答、学習プランのご提案に利用します。</p>
+      <p>未成年の方は、個人情報を入力する前に保護者の方とご確認ください。</p>
+    </section>
+    <section id="analytics"><h2>アクセス解析とCookieの設定</h2>
+      <p>読みやすいページづくりや、必要な情報へたどり着きやすくするために、許可いただいた場合のみ、Google LLC が提供する Google アナリティクス 4（GA4）を利用します。許可しなくてもサイトをご覧いただけます。</p>
+      <div id="ms-analytics" role="group" aria-label="アクセス解析の許可" hidden><div role="status" aria-live="polite"></div><div class="ms-choices"><button type="button" value="no">許可しない</button><button type="button" value="yes">許可する</button></div><div class="ms-error" role="alert" hidden>ブラウザに設定を保存できませんでした。計測は停止中です。</div></div>
+      <noscript><p>JavaScriptが無効のため、アクセス解析は停止しています。</p></noscript>
+      <p>選択はこのブラウザに保存され、ここでいつでも変更できます。「許可しない」を選ぶと、以後このブラウザでの計測が止まります。別の端末やブラウザではそれぞれ設定してください。サイトデータを消去すると選択もリセットされます。</p>
+      <p>許可すると、Cookieによる識別子、閲覧したページ、流入元、端末やブラウザの種類、スクロール、公式LINEや体験フォームなどへのリンクのクリックに関する情報がGoogleに送信されます。目的は利用状況の集計・分析です。広告のパーソナライズには利用しません。</p>
+      <p>フォームの回答やLINEのメッセージ本文を、このサイトのGA4に送信することはありません。リンクのクリックから、お申し込みが完了したかどうかを判断することもできません。</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleによるデータの利用について</a></p>
+    </section>
+    <section><h2>外部サービスの利用</h2>
+      <p>体験のお申し込みにはGoogleフォーム、ご相談には公式LINE、校舎のご案内にはGoogleマップを利用しています。地図の読み込みやリンク先の利用時には、アクセス解析の設定とは別に、各サービスへ通信が発生します。各サービスでの情報の取り扱いは、提供元の方針をご確認ください。</p>
+      <p><a href="https://policies.google.com/privacy?hl=ja">Google プライバシーポリシー</a><br><a href="https://www.lycorp.co.jp/ja/company/privacypolicy/">LINEヤフー プライバシーポリシー</a></p>
+    </section>
+    <section><h2>情報の管理と第三者への提供</h2>
+      <p>お預かりした個人情報は、業務上必要な範囲で取り扱い、漏えい・紛失の防止に努めます。利用目的に必要な期間を過ぎた情報は、法令上の保存が必要な場合を除き、適切に削除します。</p>
+      <p>個人情報の取り扱いを委託する場合は、必要な範囲に限り、委託先を適切に監督します。法令で認められる場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
+    </section>
+    <section><h2>お問い合わせ</h2>
+      <p>個人情報の開示、訂正、削除、利用停止のご希望や、この方針についてのご質問は、Medistudy公式LINEからご連絡ください。ご本人の確認が必要な場合は、確認方法をご案内します。</p>
+      <p><a href="https://lin.ee/v0ducY4">Medistudy公式LINEで問い合わせる</a></p>
+    </section>
+    <a class="policy-end" href="/">トップページへ戻る</a>
+  </article></main><footer class="footer"><a class="brand" href="/" aria-label="Medistudy トップページ"><img class="brand-logo" src="assets/brand/medistudy-logo.png" width="620" height="137" alt="Medistudy"><span>勉強を日常に。</span></a><nav aria-label="フッターナビゲーション"><a href="features.html">特徴</a><a href="teachers.html">講師陣</a><a href="pricing.html">料金・コース</a><a href="schools.html">校舎紹介</a><a href="junior.html">Medistudy Junior</a><a href="tutor.html">家庭教師</a><a href="blog.html">学習コラム</a></nav><small>© Medistudy</small><a class="back-top" href="#main" aria-label="ページの先頭へ">↑</a><aside class="side-rail" aria-label="Medistudyのメッセージ"><span class="rail-number" aria-hidden="true">01</span><button class="rail-note-trigger" type="button" aria-haspopup="dialog" aria-controls="message-note" aria-label="Medistudyからのメッセージを開く" hidden><span class="rail-word" aria-hidden="true">Medistudy</span><span class="rail-touch" aria-hidden="true">OPEN NOTE</span></button><span class="rail-static" aria-hidden="true">Medistudy</span><span class="rail-rule" aria-hidden="true"></span><span class="rail-caption" aria-hidden="true">LEARN.<br>THINK.<br>GROW.</span></aside></footer><dialog id="message-note" class="message-note" aria-labelledby="note-title" aria-describedby="note-accessible-text"><div class="note-top"><span id="note-title">Medistudyから、あなたへ。</span><button class="note-close" type="button" aria-label="ノートを閉じる" autofocus>×</button></div><p id="note-accessible-text" class="sr-only">もう、一人で悩まなくていい。わからない日も、うまくいかない日も。あなたには、私たちがついている。Medistudy</p><div class="note-paper"><div class="note-lines" aria-hidden="true"><div class="note-row"><span>もう、一人で悩まなくていい。</span></div><div class="note-row note-gap"><span>わからない日も、</span></div><div class="note-row"><span>うまくいかない日も。</span></div><div class="note-row note-gap"><span>あなたには、</span></div><div class="note-row"><span>私たちがついている。</span></div><div class="note-row note-signature"><span>Medistudy</span></div></div><svg class="note-pen" viewBox="0 0 36 64" width="24" height="46" aria-hidden="true"><path d="M4 58L8 40 24 6Q26 2 30 4Q34 6 32 10L16 44Z" fill="currentColor"/><path d="M8 40L16 44 4 58Z" fill="#c4cbd0"/><path d="M4 58L7 51" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="note-bottom"><span>あなたのそばに、Medistudy。</span><button class="note-skip" type="button">全文を読む</button></div></dialog></body></html>
